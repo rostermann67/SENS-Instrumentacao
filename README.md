@@ -1,4 +1,4 @@
-# SENS Instrumentação · RV08.3
+# SENS Instrumentação · RV08.4
 
 [Abra a interface](https://rostermann67.github.io/SENS-Instrumentacao/) em Chrome ou Edge com Web Serial. A RV08 foi desenvolvida sobre o [Gravador RV07.2](https://github.com/rostermann67/SENS-Gravador-Web/tree/03ca8af50fd08a887fdd376a07984cc3975fe424). A gravação pelo navegador precisa de acesso aos arquivos do site. O ESP32 configurado em modo local pode trabalhar sem internet e sem computador.
 
@@ -18,10 +18,10 @@ Em **Apresentação**, escolha valor e unidade ou indicador por limites. O inter
 
 ## MQ-135 · qualidade do ar
 
-1. Na Etapa 1, escolha Somente local, cadastre o MQ-135 em volts, confira a entrada e guarde a configuração. Use um ID de até 20 caracteres. As duas curvas de gás são opcionais e podem ficar em branco.
-2. Na Etapa 2, instale RV08.3 para que o display mostre BOA, REGULAR e RUIM. Se já possui essa versão, pule a instalação. Para atualizar, mantenha o perfil e a polaridade, preserve os dados e deixe a opção de apagar desmarcada.
-3. Na Etapa 3, grave os sensores e reinicie a placa.
-4. Na Etapa 4, escolha o display e a linha do canal, por exemplo GAS_001. Em **Apresentação**, selecione **Qualidade do ar · MQ-135**. Aguarde o sensor estabilizar em ambiente de referência. Clique em **Calibrar por USB · 60 s** e selecione a porta. A média preenche a referência da linha. Também é possível informar uma tensão em volts já medida para a mesma montagem. Escolha o movimento do nome e clique em **Salvar display por USB**. No modo local a configuração termina aqui.
+1. Na Etapa 1, informe o serial e cadastre o MQ-135 em volts com ID de até 20 caracteres. Abra **Conversores → Resposta e concentração · Família MQ → Qualidade do ar (MQ-135)**. Ative o indicador. Deixe as duas curvas em branco. Se já mediu a tensão de referência no ADC, informe o valor e clique em **Guardar referência**.
+2. Para calibrar por USB pela primeira vez, escolha **Somente local**, guarde a configuração e use o firmware RV08.3. A atualização RV08.4 é da interface. Quem já usa RV08.3 pode pular a Etapa 2.
+3. Grave os sensores na Etapa 3 e reinicie a placa. Use o atalho **Após reiniciar · Calibrar MQ-135** para voltar ao conversor. Com o sensor estabilizado no ambiente de referência, clique em **Calibrar por USB · 60 s**. O Monitor USB permite acompanhar o indicador mesmo sem display.
+4. Se usar display, na Etapa 4 pesquise **135** e clique em **MQ-135 · GAS_001 · Qualidade do ar** para abrir a linha. Ajuste o nome e o movimento e clique em **Salvar display por USB**. A opção **Tensão** exibe a leitura em volts. Ao mudar a referência, salve o display novamente. O indicador não altera a medição enviada à plataforma.
 
 A coleta começa quando chega o primeiro pacote do sensor escolhido. Exige cinco novas amostras distribuídas por pelo menos 40 segundos. Leituras nulas ou desvios superiores a 5% da média invalidam a coleta. A referência anterior é mantida em caso de falha. Se o Monitor USB já estava aberto, feche-o antes de salvar o display. A referência do navegador é separada por serial, ID, interface e pino configurado. Recalibre após trocar o sensor ou o divisor. Limpar a referência no navegador não apaga a placa.
 

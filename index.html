@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.3 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
+<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.4 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -86,7 +86,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.3 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
+<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.4 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -258,6 +258,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <div class="step">ETAPA 3 — GRAVAR CONFIGURAÇÃO SENS</div><h2>Envie a configuração salva ao ESP32</h2>
 <p class="note">Depois de instalar, selecione a porta do ESP32 para gravar a configuração completa. O equipamento confere os dados relidos da memória antes de confirmar a conclusão.</p>
 <button id="apply">GRAVAR CONFIGURAÇÃO NO ESP32</button>
+<div id="afterSensors" class="actions" hidden></div>
 <div id="cfgstatus" class="status">Conecte o ESP32 por USB e selecione a porta ao gravar.</div>
 </section>
 
@@ -270,7 +271,9 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <div class="config-grid"><label>Modelo do display <select id="lcdModel"><option value="20">2004A · 20 × 4</option><option value="16">1602 · 16 × 2</option><option value="oled">OLED SSD1306 · 0,96″ · 128 × 64</option></select></label><label>Endereço <select id="lcdAddr"></select></label>
 <label>Segundos por página <input id="lcdSec" type="number" min="2" max="60" value="5"></label></div>
 <details><summary>Como funcionam as linhas e o movimento?</summary><p>São duas ou quatro linhas por página. Deixe os campos vazios para manter o padrão. A unidade muda somente o texto. O nome se move se ultrapassar o espaço disponível, com a leitura ou o estado à direita. Use até 60 caracteres para valores e 40 para indicadores. A página aguarda a rolagem mais longa.</p></details>
-<p id="airGuide" class="smallnote" hidden>Para o MQ-135, escolha <strong>Qualidade do ar · MQ-135</strong> em Apresentação. Calibre na própria linha ou use a referência já salva.</p>
+<label>Buscar medição<input id="lcdSearch" type="search" placeholder="Digite o modelo ou o canal, por exemplo 135 ou GAS_001"></label>
+<div class="actions" id="lcdMatches"></div>
+<p class="smallnote" id="lcdSearchStatus" role="status"></p>
 <p id="lcdEmpty" class="smallnote"></p>
 <p id="displayInfo" hidden>SSD1306 I²C · quatro linhas por página. Use o SDA e o SCL configurados na placa, terra comum e um módulo compatível com 3,3 V. Confira o endereço e os níveis elétricos antes de ligar. Use um display por vez.</p>
 <div id="lcdRows"></div>
@@ -536,7 +539,27 @@ function storedAir(slot){
     return n>0&&Number.isFinite(n)?String(Number(n.toFixed(6))):"";
   }catch{return "";}
 }
+function airEnabled(slot){
+  const c=airChannel(slot);
+  if(!c)return false;
+  try{return (localStorage.getItem(c.key+":on")??(storedAir(slot)?"1":"0"))==="1";}
+  catch{return false;}
+}
+function airRating(value,ref){
+  const delta=Math.abs(value/ref-1);
+  return delta+1e-7<0.10?"BOA":delta+1e-7<0.30?"REGULAR":"RUIM";
+}
 function refreshAirInputs(){
+  for(const panel of document.querySelectorAll("#mqConverterUnits [data-mode=air]")){
+    const slot=Number(panel.dataset.slot),c=airChannel(slot);
+    const active=airEnabled(slot),ref=storedAir(slot);
+    const check=panel.querySelector(".air-enable");
+    check.checked=active;check.disabled=!c;
+    panel.querySelector(".air-controls").hidden=!active;
+    panel.querySelector(".air-ref").value=ref.replace(".",",");
+    panel.querySelector(".air-result").textContent=!c?"Informe o serial e ative o canal.":!active?"Ative para classificar o sinal no Monitor USB ou no display.":ref?"Referência salva neste navegador para "+c.id+".":"Calibre por USB ou informe a tensão medida.";
+  }
+  renderAir(activeMqSample());
   document.dispatchEvent(new Event("airReference"));
 }
 function airMessage(slot,msg){
@@ -563,10 +586,38 @@ function beginRequestedAir(){
   $("airStart").click();
 }
 function airSection(slot){
-  const panel=document.createElement("div");
-  panel.dataset.slot=slot;panel.dataset.mode="air";panel.style.gridColumn="1/-1";
-  panel.innerHTML='<div class="actions"><button type="button" class="air-auto">Calibrar por USB · 60 s</button><button type="button" class="air-clear">Limpar referência</button></div><p class="air-result smallnote" role="status"></p>';
-  panel.querySelector(".air-result").textContent=storedAir(slot)?"Referência recuperada deste navegador. Recalibre se mudou o sensor ou divisor.":"Com o sensor estabilizado em ambiente ventilado, calibre em modo local ou digite a referência em volts.";
+  const panel=document.createElement("details");
+  panel.dataset.slot=slot;panel.dataset.mode="air";panel.className="config-group";
+  panel.innerHTML=`<summary></summary>
+    <label class="checkitem"><input type="checkbox" class="air-enable"> Ativar indicador de qualidade do ar</label>
+    <div class="air-controls">
+      <p class="smallnote">Na primeira instalação, grave os sensores em modo local na Etapa 3 e reinicie o ESP32. Depois, com o sensor estabilizado em ambiente ventilado, calibre por USB. A média é salva automaticamente.</p>
+      <div class="actions"><button type="button" class="air-auto">Calibrar automaticamente · 60 s</button></div>
+      <label>Referência em ar limpo · tensão no ADC (V)<input class="air-ref" inputmode="decimal" placeholder="Média automática ou valor medido"></label>
+      <div class="actions"><button type="button" class="air-save">Guardar referência</button><button type="button" class="air-clear">Limpar referência</button></div>
+      <p class="smallnote"><b>BOA</b> abaixo de 10% de desvio · <b>REGULAR</b> de 10% até menos de 30% · <b>RUIM</b> a partir de 30%. Escala experimental da tensão. Não mede IQAr nem garante que o ar seja seguro.</p>
+    </div><p class="air-result smallnote" role="status"></p>`;
+  panel.querySelector("summary").textContent=yfRaw(slot,"id")+" · Qualidade do ar (MQ-135)";
+  panel.querySelector(".air-enable").onchange=e=>{
+    const c=airChannel(slot);
+    if(!c)return refreshAirInputs();
+    if(airRequest?.slot===slot||airRun?.key===c.key)stopAir("Calibração cancelada.");
+    try{localStorage.setItem(c.key+":on",e.target.checked?"1":"0");}
+    catch{e.target.checked=!e.target.checked;return airMessage(slot,"Armazenamento indisponível.");}
+    refreshAirInputs();
+    if(!airEnabled(slot))airMessage(slot,"Desativado no navegador. Para atualizar o display da placa, salve as linhas novamente.");
+  };
+  const input=panel.querySelector(".air-ref");
+  input.oninput=()=>airMessage(slot,"Guarde a referência para aplicar o valor digitado.");
+  panel.querySelector(".air-save").onclick=()=>{
+    const c=airChannel(slot),v=input.value.trim().replace(",",".");
+    if(airRun||airRequest)return airMessage(slot,"Aguarde o fim da calibração.");
+    if(!c||!/^\d+(?:\.\d{1,6})?$/.test(v)||!(Number(v)>0)||Number(v)>(c.ads?6.144:3.3))
+      return airMessage(slot,"Informe uma tensão positiva na escala do ADC, com até seis casas decimais.");
+    try{localStorage.setItem(c.key,String(Number(v)));}
+    catch{return airMessage(slot,"Não foi possível salvar a referência.");}
+    refreshAirInputs();
+  };
   if(airRequest?.slot===slot)panel.querySelector(".air-auto").textContent="Cancelar calibração";
   panel.querySelector(".air-auto").onclick=e=>{
     if(airRequest?.slot===slot)return stopAir("Calibração cancelada.");
@@ -586,7 +637,7 @@ function airSection(slot){
     if(airRun||airRequest)return;
     const c=airChannel(slot);
     try{if(c)localStorage.removeItem(c.key);}catch{return airMessage(slot,"Falha ao limpar a referência.");}
-    document.dispatchEvent(new CustomEvent("airClearSlot",{detail:slot}));
+    refreshAirInputs();
     renderMqValues();
     airMessage(slot,"Referência limpa no navegador. A placa mantém a última configuração gravada.");
   };
@@ -611,9 +662,11 @@ function renderAir(s){
   $("airStart").disabled=!monitorRunning;
   const output=$("airValue");
   try{
-    const ref=Number(localStorage.getItem(airKey(s)));
+    const c=matchingChannel(s);
+    const ref=Number(c?storedAir(c.slot):localStorage.getItem(airKey(s)));
+    const rating=c&&airEnabled(c.slot)&&monitorRunning&&ref>0&&s.value>0?airRating(s.value,ref)+" · ":"";
     output.textContent=ref>0&&Number.isFinite(ref)
-      ?"Referência "+voltage(ref)+" · "+(!monitorRunning?"Monitor parado":s.value<=0?"Entrada no limite inferior":"Variação da tensão "+((s.value/ref-1)*100).toLocaleString("pt-BR",{maximumFractionDigits:1,signDisplay:"always"})+"%")
+      ?rating+"Referência "+voltage(ref)+" · "+(!monitorRunning?"Monitor parado":s.value<=0?"Entrada no limite inferior":"Variação da tensão "+((s.value/ref-1)*100).toLocaleString("pt-BR",{maximumFractionDigits:1,signDisplay:"always"})+"%")
       :"Sem referência para esta entrada.";
   }catch{output.textContent="Armazenamento local indisponível.";}
 }
@@ -640,7 +693,7 @@ $("airStart").onclick=()=>{
     try{localStorage.setItem(run.key,String(mean));}
     catch{return stopAir("Não foi possível salvar neste navegador.");}
     refreshAirInputs();
-    stopAir("Média salva com "+v.length+" leituras. Confira a prévia e clique em Salvar display por USB.");
+    stopAir("Média salva com "+v.length+" leituras. Referência disponível no Monitor USB e na lista de medições do display.");
     renderAir(sample);
   },500);
 };
@@ -1328,10 +1381,9 @@ function renderMQInputs(slots){
       curves.push(curve);
     }
     if(yfRaw(slot,"model")==="MQ-135"){
-      const hint=document.createElement("p");
-      hint.className="smallnote";
-      hint.textContent=yfRaw(slot,"id")+" · Para qualidade do ar, mantenha a entrada em volts. Não preencha as curvas. A calibração fica junto da configuração do display após a gravação dos sensores.";
-      curves.splice(curves.length-2,0,hint);
+      const panel=airSection(slot);
+      panel.open=open.has(slot+":air");
+      curves.push(panel);
     }
     return row;
   });
@@ -1417,7 +1469,7 @@ function renderMQInstances(){
     };
     openMenu("ABRIR INTERFACES",["interfaceMenu","mqInterfaceMenu"],()=>$(`mqInterface${slot}`));
     openMenu("ABRIR CONVERSORES",["converterMenu","mqConverterMenu"],()=>{
-        const curve=yfRaw(slot,"model")==="MQ-135"?null:$("mqConverterUnits").querySelector(`[data-slot="${slot}"]`);
+        const curve=$("mqConverterUnits").querySelector(`[data-slot="${slot}"][data-mode=air]`)||$("mqConverterUnits").querySelector(`[data-slot="${slot}"]`);
         if(curve)curve.open=true;
         return curve?.querySelector("summary");
       });
@@ -2167,6 +2219,7 @@ async function runFullConfigTransactionSerial(c,verifyName,verifySerial,serialTx
 }
 
 $("apply").onclick=async()=>{
+  $("afterSensors").hidden=true;
   if(!saveConfig()) return;
   const c=getSaved(); $("apply").disabled=true;
   let serialTx=null;
@@ -2313,6 +2366,24 @@ ${linked?"✓ Vínculo enviado ao ESP32. A plataforma confirma quando o equipame
 Etapa 3 concluída. REINICIE o ESP32 para ativar as alterações. Depois, configure o display na Etapa 4, se desejar. ${c.platformUrl==="LOCAL"?"Modo local · sem envio.":"Confira o Wi-Fi na Etapa 5."} A aquisição customizada permanece suspensa até reiniciar.`,"ok");
     improv=null;
     port=null;
+    const after=$("afterSensors");
+    after.replaceChildren();
+    for(const slot of mqSlots()){
+      const channel=airChannel(slot);
+      if(!channel||c.platformUrl!=="LOCAL")continue;
+      const b=document.createElement("button");
+      b.type="button";b.textContent="Após reiniciar · Calibrar MQ-135 · "+channel.id;
+      b.onclick=()=>{
+        const panel=$("mqConverterUnits").querySelector(`[data-mode=air][data-slot="${slot}"]`);
+        if(!panel||airChannel(slot)?.key!==channel.key)return;
+        for(const item of [$("converterMenu"),$("mqConverterMenu"),panel])item.open=true;
+        if(!airEnabled(slot))panel.querySelector(".air-enable").click();
+        panel.scrollIntoView({block:"center"});
+        panel.querySelector(".air-auto").focus({preventScroll:true});
+      };
+      after.append(b);
+    }
+    after.hidden=!after.childElementCount;
     $("wifiStart").disabled=c.platformUrl==="LOCAL";
     setStatus("wstatus","Etapa 3 concluída. Clique em PREPARAR WI‑FI para configurar a rede.","ok");
   }catch(e){
@@ -2674,7 +2745,10 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       if(!id||!qty)continue;
       const prefix="G"+(i+1)+" "+qty.slice(0,5);
       const line=prefix+" 12.34 "+unit;
-      include(32+i,"G"+(i+1)+" · "+id+" · "+qty,line.length<=20?line:prefix.slice(0,3)+" 12.34 "+unit.slice(0,5));
+      const mq=isMqSlot(i)&&yfRaw(i,"model")==="MQ-135";
+      if(mq&&airEnabled(i)&&storedAir(i)&&id.length<=20)
+        include("air:"+i,"MQ-135 · "+id+" · Qualidade do ar","Resp. MQ REGULAR");
+      include(32+i,mq?"MQ-135 · "+id+" · Tensão":"G"+(i+1)+" · "+id+" · "+qty,line.length<=20?line:prefix.slice(0,3)+" 12.34 "+unit.slice(0,5));
     }
     aquaticLabels.forEach((name,i)=>{
       if(!$("s_aq"+i).checked)return;
@@ -2703,13 +2777,14 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   };
   const rows=$("lcdRows");
   let choices=new Map(), selected=[], edited=false, busy=false;
-  const fresh=id=>({id,kind:"0",indicatorName:"",low:"",high:"",ref:"",name:"",unit:"",precision:"",speed:"0",pause:"2"});
+  const channelNumber=id=>id.startsWith("air:")?32+Number(id.slice(4)):Number(id);
+  const fresh=id=>({id,kind:id.startsWith("air:")?"2":"0",indicatorName:"",low:"",high:"",ref:"",name:"",unit:"",precision:"",speed:"0",pause:"2"});
   function lcdText(text){
     return text.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/º/g,"°").replace(/µ/g,"u");
   }
   const timers=new Map();
   function airId(row){
-    const slot=Number(row.id)-32;
+    const slot=channelNumber(row.id)-32;
     return slot>=0&&slot<8&&/^MQ-?135$/i.test(yfRaw(slot,"model"))&&yfRaw(slot,"unit")==="V"?yfRaw(slot,"id").trim():"";
   }
   const decimal=x=>x.trim().replace(",",".");
@@ -2733,7 +2808,8 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   function previewLine(row,preview,status){
     if(row.kind!=="0"){
       const air=row.kind==="2";
-      row.invalid=air?(!airId(row)||airId(row).length>20||!numeric(row.ref)||Number(decimal(row.ref))<=0||Number(decimal(row.ref))>(yfRaw(Number(row.id)-32,"if")==="11"?6.144:3.3)):
+      if(air)row.ref=storedAir(channelNumber(row.id)-32);
+      row.invalid=air?(!airId(row)||airId(row).length>20||!numeric(row.ref)||Number(decimal(row.ref))<=0||Number(decimal(row.ref))>(yfRaw(channelNumber(row.id)-32,"if")==="11"?6.144:3.3)):
         (!numeric(row.low)||!numeric(row.high)||Number(decimal(row.low))>=Number(decimal(row.high)));
       const name=lcdText(row.indicatorName);
       const invalidName=name.length>40||/[^ -}°]|[|]/.test(name);
@@ -2764,6 +2840,8 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
     status.classList.toggle("lcdError",row.invalid);
   }
   function buttons(){
+    $("lcdSearch").disabled=busy;
+    for(const b of $("lcdMatches").children)b.disabled=busy;
     $("lcdAdd").disabled=busy||!choices.size||selected.length>=40;
     $("lcdSave").disabled=busy||!selected.length||selected.some(row=>row.invalid);
     $("lcdOff").disabled=busy;
@@ -2772,7 +2850,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   function draw(){
     timers.forEach(t=>clearTimeout(t));timers.clear();
     rows.replaceChildren();
-    $("airGuide").hidden=![...choices.keys()].some(id=>airId({id}));
+    searchMeasurements();
     $("lcdEmpty").hidden=selected.length>0;
     $("lcdEmpty").textContent=choices.size?"Clique em Adicionar linha para escolher uma medição.":"Selecione um sensor no catálogo acima para liberar as medições.";
     selected.forEach((row,i)=>{
@@ -2799,25 +2877,13 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       const kind=document.createElement("select");
       kind.className="lcd-kind";
       kind.add(new Option("Valor e unidade","0"));kind.add(new Option("Indicador por limites","1"));
-      if(airId(row))kind.add(new Option("Qualidade do ar · MQ-135","2"));
-      if(row.kind==="2"&&!airId(row))row.kind="0";
-      kind.value=row.kind;
-      kind.onchange=()=>{row.kind=kind.value;if(row.kind==="2"){
-          const slot=Number(row.id)-32;
-          row.ref=storedAir(slot);
-          row.airStamp=JSON.stringify([airChannel(slot)?.key,row.ref]);
-        }
-        edited=true;draw();};
-      const mode=document.createElement("label");mode.append("Apresentação",kind);fields.append(mode);
-      if(row.kind==="1"){field("low","Mínimo",8);field("high","Máximo",8);}
-      else if(row.kind==="2"){
-        field("ref","Referência ADC (V)",8);
-        const input=fields.querySelector(".lcd-ref");
-        input.placeholder="Automática ou manual";
-        input.inputMode="decimal";
-        fields.append(airSection(Number(row.id)-32));
+      if(row.kind!=="2"){
+        kind.value=row.kind;
+        kind.onchange=()=>{row.kind=kind.value;edited=true;draw();};
+        const mode=document.createElement("label");mode.append("Apresentação",kind);fields.append(mode);
       }
-      else{
+      if(row.kind==="1"){field("low","Mínimo",8);field("high","Máximo",8);}
+      else if(row.kind==="0"){
       field("name","Nome no display",60);
       field("unit","Unidade",8);
       field("precision","Casas decimais",0);
@@ -2844,11 +2910,40 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
     });
     buttons();
   }
+  function searchMeasurements(){
+    const matches=$("lcdMatches"),status=$("lcdSearchStatus");
+    const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+    const query=norm($("lcdSearch").value);
+    matches.replaceChildren();status.textContent="";
+    if(!query)return;
+    for(const [key,item] of choices){
+      if(!norm(item.name).includes(query))continue;
+      const b=document.createElement("button");
+      b.type="button";b.textContent=item.name;b.disabled=busy;
+      b.onclick=()=>{
+        let i=selected.findIndex(r=>r.id===key);
+        if(i<0){
+          if(selected.length>=40){status.textContent="Remova uma linha antes de adicionar outra.";return;}
+          selected.push(fresh(key));i=selected.length-1;
+        }
+        edited=true;draw();
+        const line=rows.children[i];
+        line.scrollIntoView({block:"center"});
+        line.querySelector(".lcd-indicatorName,.lcd-name")?.focus({preventScroll:true});
+      };
+      matches.append(b);
+    }
+    if(!matches.childElementCount)status.textContent="Nenhuma medição encontrada. Confira os sensores ativos.";
+    else if(query.includes("135")&&![...choices.keys()].some(k=>k.startsWith("air:")))
+      status.textContent="Para exibir qualidade do ar, ative e calibre o MQ-135 em Conversores. Use um ID de até 20 caracteres.";
+  }
+  $("lcdSearch").oninput=searchMeasurements;
   function sync(){
     const next=available();
     if(JSON.stringify([...next])===JSON.stringify([...choices]))return;
     choices=next;
-    selected=edited?selected.filter(row=>choices.has(row.id)):[...choices.keys()].slice(0,4).map(fresh);
+    const suggested=[...choices.keys()].filter(id=>id.startsWith("air:")||!choices.has("air:"+(Number(id)-32)));
+    selected=edited?selected.filter(row=>choices.has(row.id)):suggested.slice(0,4).map(fresh);
     draw();
   }
   $("lcdAdd").onclick=()=>{
@@ -2861,19 +2956,8 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   });
   $("lcdPanel").addEventListener("toggle",sync);
   document.addEventListener("lcdCatalogChanged",sync);
-  document.addEventListener("airClearSlot",e=>{
-    for(const row of selected)if(row.kind==="2"&&Number(row.id)-32===e.detail){
-      row.ref="";row.airStamp="";
-    }
-    refreshAirInputs();
-  });
   document.addEventListener("airReference",()=>{
-    for(const row of selected)if(row.kind==="2"){
-      const slot=Number(row.id)-32;
-      const stamp=JSON.stringify([airChannel(slot)?.key,storedAir(slot)]);
-      if(row.airStamp!==stamp||airRequest?.slot===slot)row.ref=storedAir(slot);
-      row.airStamp=stamp;
-    }
+    sync();
     if(selected.some(row=>row.kind==="2"))draw();
   });
   draw();sync();
@@ -2887,7 +2971,12 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
     try{
       const seconds=Number($("lcdSec").value);
       sync();
-      const ids=selected.map(row=>pair(row.id));
+      for(const row of selected)if(row.kind==="2"){
+        const slot=channelNumber(row.id)-32;
+        if(!airEnabled(slot)||!storedAir(slot))throw Error("Confira a referência do MQ-135 em Conversores.");
+        row.ref=storedAir(slot);
+      }
+      const ids=selected.map(row=>pair(channelNumber(row.id)));
       if(!off&&selected.some(row=>row.invalid))throw Error("Confira os campos da prévia.");
       if(!off&&(!ids.length||!Number.isInteger(seconds)||seconds<2||seconds>60))throw Error("Escolha pelo menos uma linha e um intervalo de 2 a 60 segundos.");
       const payload=off?"OFF":$("lcdAddr").value+pair(seconds)+ids.join("");
@@ -2919,12 +3008,6 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
           if(ack!=="LCD|ROW")throw Error("Falha ao enviar a linha "+(i+1)+". Configuração anterior mantida.");
         }
         result=await command("C");
-      }
-      if(result==="LCD|SAVED"){
-        for(const row of selected)if(row.kind==="2"){
-          const c=airChannel(Number(row.id)-32);
-          if(c)try{localStorage.setItem(c.key,decimal(row.ref));}catch{msg.textContent="Display salvo. Não foi possível guardar a referência no navegador.";return;}
-        }
       }
       msg.textContent=({"LCD|OFF":"Display desativado.","LCD|SAVED":"Configuração salva. Confira a leitura no display.","LCD|INVALID":"Confira endereço, pinos I²C, conflitos com outros sensores e linhas.","LCD|NVS":"Falha ao salvar na memória."})[result]||result;
     }catch(e){msg.textContent=e.message;}
