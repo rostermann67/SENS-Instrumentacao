@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.4 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
+<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.5 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -86,7 +86,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.4 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
+<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.5 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -221,10 +221,10 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 
 <section class="card">
 <div class="step">ETAPA 2 — INSTALAÇÃO</div><h2>Instale o SENS</h2>
-<p class="note">Se a placa já usa RV08.3, siga para a Etapa 3. Para atualizar, mantenha o mesmo perfil e a polaridade dos relés. Deixe a opção de apagar desmarcada. A instalação do zero apaga a memória.</p>
+<p class="note">Se a placa já usa RV08.5, siga para a Etapa 3. Para atualizar, mantenha o mesmo perfil e a polaridade dos relés. Deixe a opção de apagar desmarcada. A instalação do zero apaga a memória.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv08-3"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv08-3"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv08-5"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv08-5"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
 <details class="config-group">
 <summary>Supervisório M79 · ESP32 clássico</summary>
 <p class="smallnote">O firmware de instalação já inclui o Supervisório. Para usá-lo, selecione envio por URL. Para vincular automaticamente uma placa, abra o Gravador pelo menu SENS → Supervisório → Abrir Gravador vinculado, na planilha.</p>
@@ -233,17 +233,17 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <summary>Firmware para 4 relés · R5 e R4 · ativo alto ou baixo</summary>
 <p class="smallnote"><b>R5 · Supervisório independente</b> — publique o receptor R01.6 ou posterior antes de gravar. As quatro saídas enviam o estado no mesmo lote.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv08-3"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv08-3"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv08-5"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv08-5"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 <p class="smallnote"><b>R4 · Informes individuais</b></p>
 <p class="smallnote">Saídas 1–4: GPIO26, GPIO25, GPIO27 e GPIO14. Selecione a polaridade da placa de relés. Na atualização de um ESP32 já configurado, deixe “Erase device” desmarcado. Faça o primeiro teste com a carga final desconectada.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv08-3"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv08-3"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv08-5"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv08-5"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 </details>
-<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv08-3"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv08-5"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
 <p class="smallnote">Para recuperar de “invalid header”, use Recuperar boot e deixe “Erase device” desmarcado.</p>
 </details>
 <div style="margin-top:8px;font-size:.88rem;line-height:1.35">
@@ -270,7 +270,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <p id="lcdWiringText">PCF8574T • SDA/SCL <span data-pin-list="isda,iscl"></span>. Use conversor de nível bidirecional para barramento de 5 V. Confira os pinos salvos e o endereço antes de ativar.</p>
 <div class="config-grid"><label>Modelo do display <select id="lcdModel"><option value="20">2004A · 20 × 4</option><option value="16">1602 · 16 × 2</option><option value="oled">OLED SSD1306 · 0,96″ · 128 × 64</option></select></label><label>Endereço <select id="lcdAddr"></select></label>
 <label>Segundos por página <input id="lcdSec" type="number" min="2" max="60" value="5"></label></div>
-<details><summary>Como funcionam as linhas e o movimento?</summary><p>São duas ou quatro linhas por página. Deixe os campos vazios para manter o padrão. A unidade muda somente o texto. O nome se move se ultrapassar o espaço disponível, com a leitura ou o estado à direita. Use até 60 caracteres para valores e 40 para indicadores. A página aguarda a rolagem mais longa.</p></details>
+<p>Escolha Grandeza, Texto livre ou Em branco em cada linha. Para usar textos ou linhas em branco, atualize o firmware para RV08.5 na Etapa 2. A rolagem é independente por linha.</p><details><summary>Como funcionam as linhas e o movimento?</summary><p>São duas ou quatro linhas por página. Deixe os campos vazios para manter o padrão. A unidade muda somente o texto. O nome se move se ultrapassar o espaço disponível, com a leitura ou o estado à direita. Use até 60 caracteres para valores e 40 para indicadores. A página aguarda a rolagem mais longa.</p></details>
 <label>Buscar medição<input id="lcdSearch" type="search" placeholder="Digite o modelo ou o canal, por exemplo 135 ou GAS_001"></label>
 <div class="actions" id="lcdMatches"></div>
 <p class="smallnote" id="lcdSearchStatus" role="status"></p>
@@ -2777,7 +2777,8 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   };
   const rows=$("lcdRows");
   let choices=new Map(), selected=[], edited=false, busy=false;
-  const channelNumber=id=>id.startsWith("air:")?32+Number(id.slice(4)):Number(id);
+  const isMessage=id=>id==="text"||id==="blank";
+  const channelNumber=id=>isMessage(id)?0:id.startsWith("air:")?32+Number(id.slice(4)):Number(id);
   const fresh=id=>({id,kind:id.startsWith("air:")?"2":"0",indicatorName:"",low:"",high:"",ref:"",name:"",unit:"",precision:"",speed:"0",pause:"2"});
   function lcdText(text){
     return text.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/º/g,"°").replace(/µ/g,"u");
@@ -2792,11 +2793,11 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   function animateName(row,preview,label,tail){
     clearTimeout(timers.get(preview));
     timers.delete(preview);
-    const moving=Number(row.speed)>0,width=columns()-1-tail.length;
+    const moving=Number(row.speed)>0,width=columns()-(tail?1+tail.length:0);
     preview.style.width=columns()+"ch";
     const end=label.length-width,step=[0,500,300,150][Number(row.speed)];
     function frame(pos){
-      preview.textContent=label.slice(pos,pos+Math.max(0,width))+" "+tail;
+      preview.textContent=label.slice(pos,pos+Math.max(0,width))+(tail?" "+tail:"");
       if(!row.invalid&&moving&&end>0){
         const wait=pos===end?1000:step+(pos===0?Number(row.pause)*1000:0);
         timers.set(preview,setTimeout(()=>frame(pos===end?0:pos+1),wait));
@@ -2806,6 +2807,15 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
     return {moving,width,end};
   }
   function previewLine(row,preview,status){
+    if(isMessage(row.id)){
+      const blank=row.id==="blank",text=blank?"":lcdText(row.name),moving=Number(row.speed)>0;
+      const bad=/[^ -}°]|[|]/.test(text);
+      row.invalid=!blank&&(!text||bad||text.length>(moving?60:columns()));
+      animateName(row,preview,moving&&text&&text.length<=columns()?text+" ".repeat(columns()):text,"");
+      status.textContent=blank?"Linha reservada":bad?"Use caracteres simples, sem | ou ~.":!text?"Digite a mensagem.":row.invalid?"Ative a rolagem ou encurte a mensagem.":text.length+"/"+(moving?60:columns())+" caracteres";
+      status.classList.toggle("lcdError",row.invalid);
+      return;
+    }
     if(row.kind!=="0"){
       const air=row.kind==="2";
       if(air)row.ref=storedAir(channelNumber(row.id)-32);
@@ -2842,7 +2852,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   function buttons(){
     $("lcdSearch").disabled=busy;
     for(const b of $("lcdMatches").children)b.disabled=busy;
-    $("lcdAdd").disabled=busy||!choices.size||selected.length>=40;
+    $("lcdAdd").disabled=busy||selected.length>=40;
     $("lcdSave").disabled=busy||!selected.length||selected.some(row=>row.invalid);
     $("lcdOff").disabled=busy;
     for(const el of rows.querySelectorAll("select,input,button"))el.disabled=busy;
@@ -2852,7 +2862,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
     rows.replaceChildren();
     searchMeasurements();
     $("lcdEmpty").hidden=selected.length>0;
-    $("lcdEmpty").textContent=choices.size?"Clique em Adicionar linha para escolher uma medição.":"Selecione um sensor no catálogo acima para liberar as medições.";
+    $("lcdEmpty").textContent="Clique em Adicionar linha para começar. Textos funcionam sem sensores.";
     selected.forEach((row,i)=>{
       const div=document.createElement("div"),sel=document.createElement("select"),del=document.createElement("button");
       const title="Página "+(1+Math.floor(i/pageSize()))+" · Linha "+(i%pageSize()+1);
@@ -2874,6 +2884,18 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
         control.oninput=control.onchange=changed;
         const label=document.createElement("label");label.append(text,control);fields.append(label);
       }
+      const custom=isMessage(row.id);
+      const type=document.createElement("select");type.className="lcd-content";
+      type.add(new Option("Grandeza","sensor"));type.options[0].disabled=!choices.size;
+      type.add(new Option("Texto livre","text"));type.add(new Option("Em branco","blank"));
+      type.value=custom?row.id:"sensor";
+      type.onchange=()=>{
+        edited=true;
+        selected[i]=fresh(type.value==="sensor"?choices.keys().next().value:type.value);
+        draw();
+      };
+      if(!custom){
+        const sensor=document.createElement("label");sensor.append("Grandeza",sel);fields.append(sensor);
       const kind=document.createElement("select");
       kind.className="lcd-kind";
       kind.add(new Option("Valor e unidade","0"));kind.add(new Option("Indicador por limites","1"));
@@ -2892,6 +2914,11 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
         field("indicatorName","Nome no display",40);
         if(row.kind==="2")fields.querySelector(".lcd-indicatorName").placeholder="Resposta MQ-135";
       }
+      }else if(row.id==="text"){
+        field("name","Texto livre",60);
+        const input=fields.querySelector(".lcd-name");
+        input.placeholder="Escreva a mensagem";input.parentNode.style.gridColumn="1 / -1";
+      }
       function optionField(key,title,options){
         const label=document.createElement("label"),select=document.createElement("select");
         options.forEach((name,n)=>select.add(new Option(name,String(n))));
@@ -2899,12 +2926,12 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
         select.onchange=()=>{edited=true;row[key]=select.value;update();};
         label.append(title,select);fields.append(label);
       }
-      optionField("speed","Movimento do nome",["Desativada","Lenta","Normal","Rápida"]);
-      optionField("pause","Pausa inicial",Array.from({length:11},(_,n)=>n+" s"));
+      if(row.id!=="blank")optionField("speed",custom?"Movimento do texto":"Movimento do nome",["Fixo","Lenta","Normal","Rápida"]);
+      if(row.id!=="blank")optionField("pause","Pausa inicial",Array.from({length:11},(_,n)=>n+" s"));
       sel.onchange=()=>{edited=true;selected[i]=fresh(sel.value);draw();};
       del.type="button";del.textContent="Remover";del.setAttribute("aria-label","Remover "+title);
       del.onclick=()=>{edited=true;selected.splice(i,1);draw();};
-      const label=document.createElement("label");label.append(title,sel);
+      const label=document.createElement("label");label.append(title+" · Conteúdo",type);
       div.append(label,del,fields,preview,status);rows.append(div);
       previewLine(row,preview,status);
     });
@@ -2943,12 +2970,12 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
     if(JSON.stringify([...next])===JSON.stringify([...choices]))return;
     choices=next;
     const suggested=[...choices.keys()].filter(id=>id.startsWith("air:")||!choices.has("air:"+(Number(id)-32)));
-    selected=edited?selected.filter(row=>choices.has(row.id)):suggested.slice(0,4).map(fresh);
+    selected=edited?selected.filter(row=>isMessage(row.id)||choices.has(row.id)):suggested.slice(0,4).map(fresh);
     draw();
   }
   $("lcdAdd").onclick=()=>{
     edited=true;
-    selected.push(fresh([...choices.keys()].find(id=>!selected.some(row=>row.id===id))??choices.keys().next().value));
+    selected.push(fresh([...choices.keys()].find(id=>!selected.some(row=>row.id===id))??"text"));
     draw();
   };
   for(const event of ["input","change","click"])document.addEventListener(event,e=>{
@@ -2988,7 +3015,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       const command=cmd=>tx.expect("@LCD|"+cmd,r=>r.startsWith("LCD|")?r:undefined,30000);
       const encode=text=>lcdText(text).replace(/°/g,"~");
       let result;
-      if(off||(columns()===20&&!oled()&&!selected.some(row=>row.kind!=="0"||Number(row.speed)||row.name||row.unit||row.precision!=="")))result=await command(payload);
+      if(off||(columns()===20&&!oled()&&!selected.some(row=>isMessage(row.id)||row.kind!=="0"||Number(row.speed)||row.name||row.unit||row.precision!=="")))result=await command(payload);
       else{
         result=await command((columns()===16?"D":"B")+payload);
         if(result!=="LCD|READY")throw Error("Confira o firmware RV08 do LCD, o endereço e os pinos I²C.");
@@ -2996,14 +3023,16 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
           const digits=row.precision===""?0:Number(row.precision)+1;
           msg.textContent="Enviando linha "+(i+1)+" de "+selected.length+"…";
           const prefix=Number(row.speed)?"S"+pair(i)+digits+row.speed+pair(row.pause):"R"+pair(i)+digits;
-          const line=row.kind==="2"?"Q"+pair(i)+"|"+airId(row)+"|"+decimal(row.ref):
+          const line=isMessage(row.id)?"X"+pair(i)+"0"+row.speed+pair(row.pause)+"|"+encode(row.name)+"|":
+            row.kind==="2"?"Q"+pair(i)+"|"+airId(row)+"|"+decimal(row.ref):
             row.kind==="1"?"T"+pair(i)+"|"+decimal(row.low)+"|"+decimal(row.high):
             prefix+"|"+encode(row.name)+"|"+encode(row.unit);
           const ack=await command(line);
           if(ack==="LCD|ROW"&&row.kind!=="0"&&(Number(row.speed)||row.indicatorName.trim())){
             const motion=await command("M"+pair(i)+row.speed+pair(row.pause)+"|"+encode(row.indicatorName));
-            if(motion!=="LCD|ROW")throw Error("Movimento recusado. Atualize o mesmo perfil para RV08.3 na Etapa 2 e salve o display novamente. A configuração anterior foi mantida.");
+            if(motion!=="LCD|ROW")throw Error("Movimento recusado. Atualize o mesmo perfil para RV08.5 na Etapa 2 e salve o display novamente. A configuração anterior foi mantida.");
           }
+          if(ack!=="LCD|ROW"&&isMessage(row.id))throw Error("Texto recusado. Atualize o mesmo perfil para RV08.5 na Etapa 2 e salve novamente.");
           if(ack!=="LCD|ROW"&&Number(row.speed))throw Error("Rolagem recusada. Confira o firmware RV08 e a linha "+(i+1)+".");
           if(ack!=="LCD|ROW")throw Error("Falha ao enviar a linha "+(i+1)+". Configuração anterior mantida.");
         }

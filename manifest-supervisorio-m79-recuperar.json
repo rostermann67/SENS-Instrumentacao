@@ -1,6 +1,6 @@
 {
   "name": "SENS Supervisório M79",
-  "version": "SENS NEXT CATÁLOGO2.18 · M79 · Web RV08.3 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem · OLED SSD1306",
+  "version": "SENS NEXT CATÁLOGO2.18 · M79 · Web RV08.5 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem · OLED SSD1306",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -20,7 +20,7 @@
           "offset": 57344
         },
         {
-          "path": "firmware-rv08/normal.bin?v=rv08-3",
+          "path": "firmware-rv08/normal.bin?v=rv08-5",
           "offset": 65536
         }
       ],

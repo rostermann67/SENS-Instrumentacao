@@ -1,4 +1,4 @@
-# SENS Instrumentação · RV08.4
+# SENS Instrumentação · RV08.5
 
 [Abra a interface](https://rostermann67.github.io/SENS-Instrumentacao/) em Chrome ou Edge com Web Serial. A RV08 foi desenvolvida sobre o [Gravador RV07.2](https://github.com/rostermann67/SENS-Gravador-Web/tree/03ca8af50fd08a887fdd376a07984cc3975fe424). A gravação pelo navegador precisa de acesso aos arquivos do site. O ESP32 configurado em modo local pode trabalhar sem internet e sem computador.
 
@@ -10,6 +10,16 @@
 4. Grave a Etapa 3 e reinicie. A escolha do destino vale para a placa inteira. Confira o Monitor USB. Se desejar, feche o Monitor e configure o display na Etapa 4.
 5. Em modo local, a rede e o Supervisório permanecem inativos. O Monitor USB apresenta leituras a cada cinco segundos. A placa não enfileira nem envia essas medições. A fila anterior e as credenciais continuam armazenadas. Para voltar ao envio, selecione SENS Plataforma, confira a URL, grave novamente a Etapa 3, reinicie e configure o Wi-Fi se necessário. Confira o destino dos dados pendentes antes de reconectar.
 
+## Etapa 4 · Conteúdo de cada linha
+
+Para usar textos ou linhas em branco, atualize para RV08.5 na Etapa 2 com o mesmo perfil e polaridade, preservando os dados. Escolha o display, confira o endereço e ajuste cada linha em **Conteúdo**. Use **Adicionar linha** para ocupar outras posições ou iniciar outra página. O LCD 1602 exibe duas linhas de 16 caracteres. O LCD 2004A e o OLED exibem quatro de 20.
+
+- **Grandeza** mostra a medição ou o indicador. A rolagem move o nome e mantém o valor à direita.
+- **Texto livre** aceita uma mensagem fixa que caiba na linha ou até 60 caracteres com rolagem lenta, normal ou rápida. Ajuste a pausa inicial de 0 a 10 segundos por linha. A prévia remove acentos. Evite os caracteres `|` e `~`.
+- **Em branco** reserva a linha. Remover uma linha desloca as seguintes.
+
+Para o LCD 1602, escolha a qualidade do ar na primeira linha e Texto livre na segunda. Digite “Laboratório de Eletrônica”, selecione Normal e clique em **Salvar display por USB**. Também é possível preencher todas as linhas com textos. As mensagens ficam na placa e não entram no envio de medições.
+
 ## OLED SSD1306 de 0,96″
 
 Com a alimentação desligada, confira cada rótulo no módulo I²C compatível com 3,3 V. Conecte GND, VCC, SDA e SCL seguindo o [esquema](diagramas/ssd1306.svg) e os pinos da interface. Selecione OLED 128 × 64 e endereço 0x3C ou 0x3D. O painel aceita um display por vez, até 40 linhas, quatro por página. Configure o intervalo de 2 a 60 segundos e clique em **Salvar display por USB**. O equipamento guarda as linhas na memória. Regrave-as se trocar os sensores ou a ordem dos canais.
@@ -19,7 +29,7 @@ Em **Apresentação**, escolha valor e unidade ou indicador por limites. O inter
 ## MQ-135 · qualidade do ar
 
 1. Na Etapa 1, informe o serial e cadastre o MQ-135 em volts com ID de até 20 caracteres. Abra **Conversores → Resposta e concentração · Família MQ → Qualidade do ar (MQ-135)**. Ative o indicador. Deixe as duas curvas em branco. Se já mediu a tensão de referência no ADC, informe o valor e clique em **Guardar referência**.
-2. Para calibrar por USB pela primeira vez, escolha **Somente local**, guarde a configuração e use o firmware RV08.3. A atualização RV08.4 é da interface. Quem já usa RV08.3 pode pular a Etapa 2.
+2. Para calibrar por USB pela primeira vez, escolha **Somente local**, guarde a configuração e use o firmware RV08.5. Quem já usa RV08.5 pode pular a Etapa 2.
 3. Grave os sensores na Etapa 3 e reinicie a placa. Use o atalho **Após reiniciar · Calibrar MQ-135** para voltar ao conversor. Com o sensor estabilizado no ambiente de referência, clique em **Calibrar por USB · 60 s**. O Monitor USB permite acompanhar o indicador mesmo sem display.
 4. Se usar display, na Etapa 4 pesquise **135** e clique em **MQ-135 · GAS_001 · Qualidade do ar** para abrir a linha. Ajuste o nome e o movimento e clique em **Salvar display por USB**. A opção **Tensão** exibe a leitura em volts. Ao mudar a referência, salve o display novamente. O indicador não altera a medição enviada à plataforma.
 
