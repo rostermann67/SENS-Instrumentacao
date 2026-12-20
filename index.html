@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.7 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
+<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.8 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -86,7 +86,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.7 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
+<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.8 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -615,6 +615,7 @@ function beginRequestedAir(){
   if(airChannel(r.slot)?.key!==r.key)return endRequest("Configuração alterada. Inicie novamente.");
   if(!s||matchingChannel(s)?.key!==r.key)return endRequest("Confira o serial, o ID e a interface do MQ-135. Grave a Etapa 3 e reinicie o ESP32.");
   clearTimeout(r.timeout);
+  if(r.prior){warmPrior.add(warmKey(s));r.prior=false;}
   $("mqMonitorChannel").value=r.id;
   loadMqFields();
   $("airStart").click();
@@ -626,10 +627,12 @@ function airSection(slot){
     <label class="checkitem"><input type="checkbox" class="air-enable"> Ativar indicador de qualidade do ar</label>
     <div class="air-controls">
       <p class="smallnote">Na primeira instalação, grave os sensores em modo local na Etapa 3 e reinicie o ESP32. Depois, com o sensor estabilizado em ambiente ventilado, calibre por USB. A média é salva automaticamente.</p>
+      <label class="checkitem"><input type="checkbox" class="air-prior"> Sensor já aquecido</label>
+      <p class="smallnote">Marque somente se o sensor já estava aquecido. Vale para esta conexão USB e dispensa apenas a espera pelo aquecimento. A coleta de 60 s continua verificando a estabilidade.</p>
       <div class="actions"><button type="button" class="air-auto">Calibrar automaticamente · 60 s</button></div>
       <label>Referência em ar limpo · tensão no ADC (V)<input class="air-ref" inputmode="decimal" placeholder="Média automática ou valor medido"></label>
       <div class="actions"><button type="button" class="air-save">Guardar referência</button><button type="button" class="air-clear">Limpar referência</button></div>
-      <p class="smallnote">Confira o aquecimento estimado no Monitor USB. Se o tempo ainda não passou, a conexão ficará aberta para acompanhamento. A coleta de 60 s verifica a estabilidade antes de guardar a referência.</p><p class="air-warm"></p><p class="air-stats smallnote">Acompanhe a estabilização no Monitor USB ou durante a calibração.</p>
+      <p class="smallnote">Se o tempo de aquecimento ainda não passou, a conexão ficará aberta para acompanhamento.</p><p class="air-warm"></p><p class="air-stats smallnote">Acompanhe a estabilização no Monitor USB ou durante a calibração.</p>
       <strong>Faixas de desvio absoluto da referência</strong>
       <p class="air-bands"></p>
       <details><summary>Ajustar faixas (opcional)</summary>
@@ -651,6 +654,14 @@ function airSection(slot){
     catch{e.target.checked=!e.target.checked;return airMessage(slot,"Armazenamento indisponível.");}
     refreshAirInputs();
     if(!airEnabled(slot))airMessage(slot,"Desativado no navegador. Para atualizar o display da placa, salve as linhas novamente.");
+  };
+  panel.querySelector(".air-prior").onchange=e=>{
+    const c=airChannel(slot);
+    if(!c)return showStats();
+    const sample=mqSamples.get(c.id);
+    if(!monitorRunning)pendingPrior=e.target.checked?c.key:"";
+    else if(sample&&matchingChannel(sample)?.key===c.key)setPrior(sample,e.target.checked);
+    showStats();
   };
   const note=panel.querySelector(".air-note");
   const saveBands=reset=>{
@@ -694,7 +705,7 @@ function airSection(slot){
     if(!c)return airMessage(slot,"Informe o serial, o ID e a entrada do sensor ativo.");
     if($("destination").value!=="local")return airMessage(slot,"A coleta de 60 s requer modo local gravado no ESP32. Com envio por URL, use uma referência medida anteriormente.");
     if((monitorPort||$("monitorOpen").disabled)&&!monitorRunning)return airMessage(slot,"Aguarde a liberação da porta USB.");
-    const r=airRequest={...c,own:!monitorRunning};
+    const r=airRequest={...c,own:!monitorRunning,prior:!monitorRunning&&pendingPrior===c.key};
     if(monitorRunning)r.timeout=setTimeout(()=>endRequest("Sem leituras. Confira o modo local e reinicie o ESP32."),25000);
     e.currentTarget.textContent="Cancelar calibração";
     airMessage(slot,"Aguardando o primeiro pacote do MQ-135 por USB…");
@@ -747,8 +758,8 @@ $("airStart").onclick=()=>{
   if(!monitorRunning||!s)return;
   const heat=warmth(s);
   if(!heat.ready){
-    const msg="Calibração não iniciada. Confira o aquecimento no Monitor USB e tente novamente.";
-    if(airRequest){airRequest.own=false;endRequest(msg);}
+    const msg="Calibração não iniciada. Aguarde ou marque Sensor já aquecido se aplicável. Confira o tempo aqui ou no Monitor USB e tente novamente.";
+    if(airRequest){airRequest.own=false;endRequest(msg);showStats();}
     $("airStatus").textContent=msg;return;
   }
   const run=airRun={key:airKey(s),start:performance.now(),values:[]};
@@ -792,10 +803,11 @@ function collectStats(samples){
   for(const key of mqHistory.keys())if(!live.has(key))mqHistory.delete(key);
 }
 const warmPrior=new Set(),warmStart=new Map(),warmTimes=new Map();
+let pendingPrior="";
 let warmDevice="",warmEpoch="",warmUptime=null,warmAt=0,warmSelected="";
 function warmKey(s){return JSON.stringify(["mqWarm1",mqDevice,s.id,s.model,s.ads]);}
 function clearWarm(){
-  warmPrior.clear();warmStart.clear();warmSelected="";warmDevice="";warmEpoch="";warmUptime=null;
+  pendingPrior="";warmPrior.clear();warmStart.clear();warmSelected="";warmDevice="";warmEpoch="";warmUptime=null;
   mqHistory.clear();
 }
 function clockPacket(packet,device){
@@ -859,8 +871,16 @@ function saveWarm(reset){
 $("warmSave").onclick=()=>saveWarm(false);
 $("warmDefault").onclick=()=>saveWarm(true);
 $("warmPrior").onchange=e=>{
-  const key=warmKey(activeMqSample());
-  if(e.target.checked)warmPrior.add(key);else warmPrior.delete(key);
+  setPrior(activeMqSample(),e.target.checked);
+};
+function setPrior(sample,checked){
+  const key=warmKey(sample);
+  if(checked)warmPrior.add(key);else warmPrior.delete(key);
+  const c=matchingChannel(sample);
+  if(c&&!airRequest&&!airRun){
+    airMessage(c.slot,checked?"Aquecimento prévio confirmado. Clique em Calibrar automaticamente para iniciar a coleta.":"Aquecimento estimado pelo tempo de operação.");
+    if(activeMqSample()===sample)$("airStatus").textContent="";
+  }
   showStats();
 };
 $("warmRestart").onclick=()=>{
@@ -887,6 +907,9 @@ function showStats(){
     const c=airChannel(Number(panel.dataset.slot));
     const row=c&&mqSamples.get(c.id);
     const report=row&&matchingChannel(row)?.key===c.key?warmReport(row):null;
+    const prior=panel.querySelector(".air-prior");
+    prior.disabled=!c||!!airRun||!!airRequest||(monitorRunning&&!report);
+    prior.checked=!!c&&(monitorRunning?!!report&&warmPrior.has(warmKey(row)):pendingPrior===c.key);
     panel.querySelector(".air-warm").textContent=report?report.time+" · "+report.advice:"";
     panel.querySelector(".air-stats").textContent=c?statsText(c.key,c.ads):"";
   }
@@ -2683,7 +2706,7 @@ $("monitorOpen").onclick=async()=>{
       try{await monitorPort.close()}catch(_){}
       monitorReader=null;
       monitorPort=null;
-      monitorRunning=false;showStats();
+      monitorRunning=false;clearWarm();showStats();
       endRequest("Conexão USB encerrada.");
       renderMqValues();
       setMonitorPause(false);
@@ -2698,14 +2721,14 @@ $("monitorOpen").onclick=async()=>{
     endRequest("Não foi possível abrir a porta USB. Feche outros monitores e selecione a placa novamente.");
     setStatus("monitorStatus","Não foi possível abrir o Monitor SENS.\\n"+e.message,"err");
     try{await monitorPort?.close()}catch(_){}
-    monitorPort=null;monitorRunning=false;
+    monitorPort=null;monitorRunning=false;clearWarm();showStats();
     setMonitorPause(false);$("monitorPause").disabled=true;
     $("monitorOpen").disabled=false;$("monitorClose").disabled=true;
   }
 };
 
 $("monitorClose").onclick=async()=>{
-  monitorRunning=false;showStats();
+  monitorRunning=false;clearWarm();showStats();
   renderMqValues();
   $("monitorClose").disabled=true;
   try{await monitorReader?.cancel()}catch(_){}
