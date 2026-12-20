@@ -1,4 +1,4 @@
-# SENS Instrumentação · RV08.1
+# SENS Instrumentação · RV08.2
 
 [Abra a interface](https://rostermann67.github.io/SENS-Instrumentacao/) em Chrome ou Edge com Web Serial. A RV08 foi desenvolvida sobre o [Gravador RV07.2](https://github.com/rostermann67/SENS-Gravador-Web/tree/03ca8af50fd08a887fdd376a07984cc3975fe424). A gravação pelo navegador precisa de acesso aos arquivos do site. O ESP32 configurado em modo local pode trabalhar sem internet e sem computador.
 
@@ -18,7 +18,9 @@ Em **Apresentação**, escolha valor e unidade ou indicador por limites. O inter
 
 ## MQ-135
 
-A RV08.1 atualiza a interface e mantém o firmware RV08. Quem já gravou esse firmware pode pular a reinstalação.
+Na RV08.2, o movimento também funciona em **MQ-135 · variação do ar** e **Indicador por limites**. Atualize o firmware do mesmo perfil na Etapa 2 preservando os dados. A opção de apagar deve ficar desmarcada. Não use a instalação do zero em placas com dados a preservar.
+
+Na Etapa 4, escolha **Movimento do nome** e a pausa inicial. No LCD 1602 experimente velocidade Normal e pausa de 2 segundos. O nome só se move quando ultrapassa o espaço livre. Com movimento ativado e nome em branco, o MQ-135 mostra “Qualidade do ar”. Para indicadores o nome aceita até 40 caracteres. A leitura ou o estado permanece visível. Clique em **Salvar display por USB**. A opção Desativada mantém a apresentação estática. A configuração anterior continua funcionando sem movimento.
 
 1. Cadastre o MQ-135 com ID de até 20 caracteres, escolha a entrada, grave o modo local na Etapa 3 e reinicie. Aguarde a estabilização em ambiente ventilado.
 2. Em **Resposta e concentração · Família MQ**, abra **Qualidade do ar (MQ-135)** no canal desejado. As duas curvas anteriores podem ficar em branco.

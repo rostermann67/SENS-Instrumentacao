@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.1 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
+<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.2 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -86,7 +86,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.1 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
+<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.2 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -223,8 +223,8 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <div class="step">ETAPA 2 — INSTALAÇÃO</div><h2>Instale o SENS</h2>
 <p class="note">O Wi‑Fi automático do ESP Web Tools está desativado nesta versão. Terminada a instalação, use a Etapa 3: ela grava automaticamente o Nome + Serial já salvos e, na mesma conexão USB, segue para a rede.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv08-1"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv08-1"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv08-2"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv08-2"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
 <details class="config-group">
 <summary>Supervisório M79 · ESP32 clássico</summary>
 <p class="smallnote">O firmware de instalação já inclui o Supervisório. Para usá-lo, selecione envio por URL. Para vincular automaticamente uma placa, abra o Gravador pelo menu SENS → Supervisório → Abrir Gravador vinculado, na planilha.</p>
@@ -233,17 +233,17 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <summary>Firmware para 4 relés · R5 e R4 · ativo alto ou baixo</summary>
 <p class="smallnote"><b>R5 · Supervisório independente</b> — publique o receptor R01.6 ou posterior antes de gravar. As quatro saídas enviam o estado no mesmo lote.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv08-1"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv08-1"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv08-2"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv08-2"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 <p class="smallnote"><b>R4 · Informes individuais</b></p>
 <p class="smallnote">Saídas 1–4: GPIO26, GPIO25, GPIO27 e GPIO14. Selecione a polaridade da placa de relés. Na atualização de um ESP32 já configurado, deixe “Erase device” desmarcado. Faça o primeiro teste com a carga final desconectada.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv08-1"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv08-1"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv08-2"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv08-2"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 </details>
-<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv08-1"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv08-2"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
 <p class="smallnote">Para recuperar de “invalid header”, use Recuperar boot e deixe “Erase device” desmarcado.</p>
 </details>
 <div style="margin-top:8px;font-size:.88rem;line-height:1.35">
@@ -270,7 +270,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <p class="smallnote">Feche o monitor serial, ajuste as linhas e clique em <strong>Salvar display por USB</strong>. A gravação do display é separada da configuração dos sensores. A abertura da porta pode reiniciar o ESP32.</p><div class="config-grid"><label>Modelo do display <select id="lcdModel"><option value="20">2004A · 20 × 4</option><option value="16">1602 · 16 × 2</option><option value="oled">OLED SSD1306 · 0,96″ · 128 × 64</option></select></label><label>Endereço <select id="lcdAddr"></select></label>
 <label>Segundos por página <input id="lcdSec" type="number" min="2" max="60" value="5"></label></div>
 <p>Deixe os campos vazios para manter o padrão. A unidade altera apenas o texto, sem converter o valor. O display mostra o texto sem acentos. Se a leitura crescer, o nome será abreviado para caber. Cada página mostra duas ou quatro linhas conforme o modelo. Para 16 × 2, grave o firmware RV08 antes de salvar. A prévia usa valores de exemplo. Em AUTO, escolha as posições DS18B20 que têm sondas conectadas.</p><p id="lcdEmpty" class="smallnote"></p>
-<p class="smallnote"><strong>Rolagem opcional por linha</strong> — Até 60 caracteres no nome. Valor e unidade ficam à direita. A página espera a leitura do nome mais longo. Para usar, atualize o firmware do mesmo perfil preservando os dados e depois salve o LCD por USB.</p>
+<p class="smallnote"><strong>Movimento por linha · RV08.2</strong> — Até 60 caracteres para valores e 40 para indicadores. O nome se move e a leitura ou o estado permanece à direita. A página espera a leitura do nome mais longo. Para mover o nome dos indicadores, atualize o firmware do mesmo perfil na Etapa 2, preserve os dados e salve o display por USB.</p>
 <p id="displayInfo" hidden>SSD1306 I²C · quatro linhas por página. Use o SDA e o SCL configurados na placa, terra comum e um módulo compatível com 3,3 V. Confira o endereço e os níveis elétricos antes de ligar. Use um display por vez.</p>
 <div id="lcdRows"></div>
 <div class="actions"><button type="button" id="lcdAdd">Adicionar linha</button>
@@ -2719,7 +2719,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   };
   const rows=$("lcdRows");
   let choices=new Map(), selected=[], edited=false, busy=false;
-  const fresh=id=>({id,kind:"0",low:"",high:"",ref:"",name:"",unit:"",precision:"",speed:"0",pause:"2"});
+  const fresh=id=>({id,kind:"0",indicatorName:"",low:"",high:"",ref:"",name:"",unit:"",precision:"",speed:"0",pause:"2"});
   function lcdText(text){
     return text.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/º/g,"°").replace(/µ/g,"u");
   }
@@ -2730,28 +2730,11 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   }
   const decimal=x=>x.trim().replace(",",".");
   const numeric=x=>/^-?\d+(?:\.\d+)?$/.test(decimal(x))&&Number.isFinite(Number(decimal(x)));
-  function previewLine(row,preview,status){
-    if(row.kind!=="0"){
-      const air=row.kind==="2";
-      row.invalid=air?(!airId(row)||airId(row).length>20||!numeric(row.ref)||Number(decimal(row.ref))<=0):
-        (!numeric(row.low)||!numeric(row.high)||Number(decimal(row.low))>=Number(decimal(row.high)));
-      preview.textContent=air?"MQ135 ALTERADO":"Exemplo NA FAIXA";
-      status.classList.toggle("lcdError",row.invalid);
-      status.textContent=air?"A referência vem de Qualidade do ar na família MQ. Use um ID de até 20 caracteres. Desvio absoluto da tensão · abaixo de 10% ESTÁVEL, de 10% até menos de 30% ALTERADO, a partir de 30% VAR. ALTA. Faixas experimentais, sem indicação de segurança do ar.":"Informe mínimo e máximo na unidade do sensor. O display mostra ABAIXO, NA FAIXA ou ACIMA. Os limites pertencem à faixa.";
-      return;
-    }
-    const parts=choices.get(row.id).example.match(/^(.*?) (-?\d+(?:\.\d+)?)(?: (.*))?$/);
-    const [,defName,number,defUnit=""]=parts||["","G"+(Number(row.id)-31),"12.34",""];
-    const label=lcdText(row.name)||defName,unit=lcdText(row.unit)||defUnit;
-    const value=row.precision===""?number:Number(number).toFixed(Number(row.precision));
-    const tail=value+unit;
-    const size=label.length+1+tail.length;
-    const bad=/[^ -}°]|[|]/.test(label+unit);
+  function animateName(row,preview,label,tail){
     clearTimeout(timers.get(preview));
     timers.delete(preview);
     const moving=Number(row.speed)>0,width=columns()-1-tail.length;
     preview.style.width=columns()+"ch";
-    row.invalid=bad||width<1||label.length>60||(!moving&&label.length>20);
     const end=label.length-width,step=[0,500,300,150][Number(row.speed)];
     function frame(pos){
       preview.textContent=label.slice(pos,pos+Math.max(0,width))+" "+tail;
@@ -2761,6 +2744,35 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       }
     }
     frame(0);
+    return {moving,width,end};
+  }
+  function previewLine(row,preview,status){
+    if(row.kind!=="0"){
+      const air=row.kind==="2";
+      row.invalid=air?(!airId(row)||airId(row).length>20||!numeric(row.ref)||Number(decimal(row.ref))<=0):
+        (!numeric(row.low)||!numeric(row.high)||Number(decimal(row.low))>=Number(decimal(row.high)));
+      const name=lcdText(row.indicatorName);
+      const invalidName=name.length>40||/[^ -}°]|[|]/.test(name);
+      row.invalid ||= invalidName;
+      const moving=Number(row.speed)>0;
+      const defaultLabel=air?(moving?"Qualidade do ar":"MQ135"):choices.get(row.id).example.split(/ -?\d+(?:\.\d+)?(?: |$)/)[0];
+      const {end}=animateName(row,preview,name||defaultLabel,air?"ALTERADO":"NA FAIXA");
+      status.classList.toggle("lcdError",row.invalid);
+      status.textContent=air?"A referência vem de Qualidade do ar na família MQ. Use um ID de até 20 caracteres. Desvio absoluto da tensão · abaixo de 10% ESTÁVEL, de 10% até menos de 30% ALTERADO, a partir de 30% VAR. ALTA. Faixas experimentais, sem indicação de segurança do ar.":"Informe mínimo e máximo na unidade do sensor. O display mostra ABAIXO, NA FAIXA ou ACIMA. Os limites pertencem à faixa.";
+      if(invalidName)status.textContent="Use até 40 caracteres simples, sem | ou ~.";
+      else if(moving||name)status.textContent="Requer firmware RV08.2. "+(moving&&end<=0?"O nome cabe na linha. Para ver movimento, use um nome mais longo. ":"")+status.textContent;
+      return;
+    }
+    const parts=choices.get(row.id).example.match(/^(.*?) (-?\d+(?:\.\d+)?)(?: (.*))?$/);
+    const [,defName,number,defUnit=""]=parts||["","G"+(Number(row.id)-31),"12.34",""];
+    const label=lcdText(row.name)||defName,unit=lcdText(row.unit)||defUnit;
+    const value=row.precision===""?number:Number(number).toFixed(Number(row.precision));
+    const tail=value+unit;
+    const size=label.length+1+tail.length;
+    const bad=/[^ -}°]|[|]/.test(label+unit);
+    row.invalid=bad||columns()-1-tail.length<1||label.length>60||(!Number(row.speed)&&label.length>20);
+    const {moving,width,end}=animateName(row,preview,label,tail);
+
     status.textContent=bad?"Use símbolos simples, sem | ou ~.":width<1?"Encurte a unidade ou reduza as casas decimais.":moving?
       label.length+"/60 · "+(end>0?"Rolagem com valor fixo":"O nome cabe na linha"):
       size+"/"+columns()+(label.length>20?" · Ative a rolagem para nomes acima de 20 caracteres.":size>columns()?" · Nome abreviado. Ative a rolagem para ler tudo.":"");
@@ -2817,16 +2829,20 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       field("name","Nome no display",60);
       field("unit","Unidade",8);
       field("precision","Casas decimais",0);
+      }
+      if(row.kind!=="0"){
+        field("indicatorName","Nome no display",40);
+        if(row.kind==="2")fields.querySelector(".lcd-indicatorName").placeholder="Qualidade do ar";
+      }
       function optionField(key,title,options){
         const label=document.createElement("label"),select=document.createElement("select");
         options.forEach((name,n)=>select.add(new Option(name,String(n))));
-        select.value=row[key];
+        select.className="lcd-"+key;select.value=row[key];
         select.onchange=()=>{edited=true;row[key]=select.value;update();};
         label.append(title,select);fields.append(label);
       }
-      optionField("speed","Rolagem do nome",["Desativada","Lenta","Normal","Rápida"]);
+      optionField("speed","Movimento do nome",["Desativada","Lenta","Normal","Rápida"]);
       optionField("pause","Pausa inicial",Array.from({length:11},(_,n)=>n+" s"));
-      }
       sel.onchange=()=>{edited=true;selected[i]=fresh(sel.value);draw();};
       del.type="button";del.textContent="Remover";del.setAttribute("aria-label","Remover "+title);
       del.onclick=()=>{edited=true;selected.splice(i,1);draw();};
@@ -2909,6 +2925,10 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
             row.kind==="1"?"T"+pair(i)+"|"+decimal(row.low)+"|"+decimal(row.high):
             prefix+"|"+encode(row.name)+"|"+encode(row.unit);
           const ack=await command(line);
+          if(ack==="LCD|ROW"&&row.kind!=="0"&&(Number(row.speed)||row.indicatorName.trim())){
+            const motion=await command("M"+pair(i)+row.speed+pair(row.pause)+"|"+encode(row.indicatorName));
+            if(motion!=="LCD|ROW")throw Error("Movimento recusado. Atualize o mesmo perfil para RV08.2 na Etapa 2 e salve o display novamente. A configuração anterior foi mantida.");
+          }
           if(ack!=="LCD|ROW"&&Number(row.speed))throw Error("Rolagem recusada. Confira o firmware RV08 e a linha "+(i+1)+".");
           if(ack!=="LCD|ROW")throw Error("Falha ao enviar a linha "+(i+1)+". Configuração anterior mantida.");
         }
