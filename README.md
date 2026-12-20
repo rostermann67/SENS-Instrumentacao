@@ -1,4 +1,4 @@
-# SENS Instrumentação · RV08.5
+# SENS Instrumentação · RV08.6
 
 [Abra a interface](https://rostermann67.github.io/SENS-Instrumentacao/) em Chrome ou Edge com Web Serial. A RV08 foi desenvolvida sobre o [Gravador RV07.2](https://github.com/rostermann67/SENS-Gravador-Web/tree/03ca8af50fd08a887fdd376a07984cc3975fe424). A gravação pelo navegador precisa de acesso aos arquivos do site. O ESP32 configurado em modo local pode trabalhar sem internet e sem computador.
 
@@ -12,7 +12,7 @@
 
 ## Etapa 4 · Conteúdo de cada linha
 
-Para usar textos ou linhas em branco, atualize para RV08.5 na Etapa 2 com o mesmo perfil e polaridade, preservando os dados. Escolha o display, confira o endereço e ajuste cada linha em **Conteúdo**. Use **Adicionar linha** para ocupar outras posições ou iniciar outra página. O LCD 1602 exibe duas linhas de 16 caracteres. O LCD 2004A e o OLED exibem quatro de 20.
+Para usar textos ou linhas em branco, atualize para RV08.6 na Etapa 2 com o mesmo perfil e polaridade, preservando os dados. Escolha o display, confira o endereço e ajuste cada linha em **Conteúdo**. Use **Adicionar linha** para ocupar outras posições ou iniciar outra página. O LCD 1602 exibe duas linhas de 16 caracteres. O LCD 2004A e o OLED exibem quatro de 20.
 
 - **Grandeza** mostra a medição ou o indicador. A rolagem move o nome e mantém o valor à direita.
 - **Texto livre** aceita uma mensagem fixa que caiba na linha ou até 60 caracteres com rolagem lenta, normal ou rápida. Ajuste a pausa inicial de 0 a 10 segundos por linha. A prévia remove acentos. Evite os caracteres `|` e `~`.
@@ -29,13 +29,19 @@ Em **Apresentação**, escolha valor e unidade ou indicador por limites. O inter
 ## MQ-135 · qualidade do ar
 
 1. Na Etapa 1, informe o serial e cadastre o MQ-135 em volts com ID de até 20 caracteres. Abra **Conversores → Resposta e concentração · Família MQ → Qualidade do ar (MQ-135)**. Ative o indicador. Deixe as duas curvas em branco. Se já mediu a tensão de referência no ADC, informe o valor e clique em **Guardar referência**.
-2. Para calibrar por USB pela primeira vez, escolha **Somente local**, guarde a configuração e use o firmware RV08.5. Quem já usa RV08.5 pode pular a Etapa 2.
+2. Para calibrar por USB pela primeira vez, escolha **Somente local**, guarde a configuração e use o firmware RV08.6. Quem já usa RV08.6 pode pular a Etapa 2.
 3. Grave os sensores na Etapa 3 e reinicie a placa. Use o atalho **Após reiniciar · Calibrar MQ-135** para voltar ao conversor. Com o sensor estabilizado no ambiente de referência, clique em **Calibrar por USB · 60 s**. O Monitor USB permite acompanhar o indicador mesmo sem display.
 4. Se usar display, na Etapa 4 pesquise **135** e clique em **MQ-135 · GAS_001 · Qualidade do ar** para abrir a linha. Ajuste o nome e o movimento e clique em **Salvar display por USB**. A opção **Tensão** exibe a leitura em volts. Ao mudar a referência, salve o display novamente. O indicador não altera a medição enviada à plataforma.
 
+### Estabilização e faixas opcionais
+
+Com o Monitor USB aberto, acompanhe a tensão atual, mínima, máxima e média e o maior desvio absoluto percentual em relação à média dos últimos 60 segundos. O histórico reinicia após uma lacuna superior a 15 segundos. O sinal é considerado estável com pelo menos cinco leituras válidas cobrindo 40 segundos e desvio máximo até 5%. O aquecimento recomendado pelo fabricante continua necessário. Ao alimentar o módulo com 5 V, proteja a entrada do ESP32 com divisor adequado antes de ligar AO. Refaça a referência após mudar a montagem.
+
+Em **Qualidade do ar (MQ-135) → Ajustar faixas (opcional)**, use dois percentuais inteiros crescentes de 1 a 255 e clique em **Guardar faixas**. Cada canal novo começa com 10% e 30%. Os valores ficam neste navegador por serial, ID, interface e pino. **Restaurar padrão** mantém a tensão de referência. Para aplicar ao LCD ou OLED, use firmware RV08.6 e salve novamente a Etapa 4. Com 20% e 50%, por exemplo, um desvio absoluto de 20% já é REGULAR e um de 50% já é RUIM. O ajuste não muda a calibração nem os dados enviados.
+
 A coleta começa quando chega o primeiro pacote do sensor escolhido. Exige cinco novas amostras distribuídas por pelo menos 40 segundos. Leituras nulas ou desvios superiores a 5% da média invalidam a coleta. A referência anterior é mantida em caso de falha. Se o Monitor USB já estava aberto, feche-o antes de salvar o display. A referência do navegador é separada por serial, ID, interface e pino configurado. Recalibre após trocar o sensor ou o divisor. Limpar a referência no navegador não apaga a placa.
 
-A prévia é ilustrativa. A placa mede o desvio absoluto da tensão em relação à referência. A resposta é BOA abaixo de 10%, REGULAR de 10% até menos de 30% e RUIM a partir de 30%. Uma leitura inválida aparece como dois traços. Temperatura e umidade interferem. Esta escala experimental não mede o IQAr nem certifica que o ambiente é seguro. Para dados online, use uma referência medida anteriormente e configure a rede na Etapa 5.
+A prévia é ilustrativa. A placa mede o desvio absoluto da tensão em relação à referência. Por padrão, a resposta é BOA abaixo de 10%, REGULAR de 10% até menos de 30% e RUIM a partir de 30%. Uma leitura inválida aparece como dois traços. Temperatura e umidade interferem. Esta escala experimental não mede o IQAr nem certifica que o ambiente é seguro. Para dados online, use uma referência medida anteriormente e configure a rede na Etapa 5.
 
 ## LCD 2004A e 1602
 

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.5 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
+<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.6 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -86,7 +86,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.5 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
+<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.6 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -221,10 +221,10 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 
 <section class="card">
 <div class="step">ETAPA 2 — INSTALAÇÃO</div><h2>Instale o SENS</h2>
-<p class="note">Se a placa já usa RV08.5, siga para a Etapa 3. Para atualizar, mantenha o mesmo perfil e a polaridade dos relés. Deixe a opção de apagar desmarcada. A instalação do zero apaga a memória.</p>
+<p class="note">Se a placa já usa RV08.6, siga para a Etapa 3. Para atualizar, mantenha o mesmo perfil e a polaridade dos relés. Deixe a opção de apagar desmarcada. A instalação do zero apaga a memória.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv08-5"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv08-5"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv08-6"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv08-6"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
 <details class="config-group">
 <summary>Supervisório M79 · ESP32 clássico</summary>
 <p class="smallnote">O firmware de instalação já inclui o Supervisório. Para usá-lo, selecione envio por URL. Para vincular automaticamente uma placa, abra o Gravador pelo menu SENS → Supervisório → Abrir Gravador vinculado, na planilha.</p>
@@ -233,17 +233,17 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <summary>Firmware para 4 relés · R5 e R4 · ativo alto ou baixo</summary>
 <p class="smallnote"><b>R5 · Supervisório independente</b> — publique o receptor R01.6 ou posterior antes de gravar. As quatro saídas enviam o estado no mesmo lote.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv08-5"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv08-5"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv08-6"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv08-6"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 <p class="smallnote"><b>R4 · Informes individuais</b></p>
 <p class="smallnote">Saídas 1–4: GPIO26, GPIO25, GPIO27 e GPIO14. Selecione a polaridade da placa de relés. Na atualização de um ESP32 já configurado, deixe “Erase device” desmarcado. Faça o primeiro teste com a carga final desconectada.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv08-5"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv08-5"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv08-6"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv08-6"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 </details>
-<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv08-5"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv08-6"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
 <p class="smallnote">Para recuperar de “invalid header”, use Recuperar boot e deixe “Erase device” desmarcado.</p>
 </details>
 <div style="margin-top:8px;font-size:.88rem;line-height:1.35">
@@ -270,7 +270,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <p id="lcdWiringText">PCF8574T • SDA/SCL <span data-pin-list="isda,iscl"></span>. Use conversor de nível bidirecional para barramento de 5 V. Confira os pinos salvos e o endereço antes de ativar.</p>
 <div class="config-grid"><label>Modelo do display <select id="lcdModel"><option value="20">2004A · 20 × 4</option><option value="16">1602 · 16 × 2</option><option value="oled">OLED SSD1306 · 0,96″ · 128 × 64</option></select></label><label>Endereço <select id="lcdAddr"></select></label>
 <label>Segundos por página <input id="lcdSec" type="number" min="2" max="60" value="5"></label></div>
-<p>Escolha Grandeza, Texto livre ou Em branco em cada linha. Para usar textos ou linhas em branco, atualize o firmware para RV08.5 na Etapa 2. A rolagem é independente por linha.</p><details><summary>Como funcionam as linhas e o movimento?</summary><p>São duas ou quatro linhas por página. Deixe os campos vazios para manter o padrão. A unidade muda somente o texto. O nome se move se ultrapassar o espaço disponível, com a leitura ou o estado à direita. Use até 60 caracteres para valores e 40 para indicadores. A página aguarda a rolagem mais longa.</p></details>
+<p>Escolha Grandeza, Texto livre ou Em branco em cada linha. Para usar textos ou linhas em branco, atualize o firmware para RV08.6 na Etapa 2. A rolagem é independente por linha.</p><details><summary>Como funcionam as linhas e o movimento?</summary><p>São duas ou quatro linhas por página. Deixe os campos vazios para manter o padrão. A unidade muda somente o texto. O nome se move se ultrapassar o espaço disponível, com a leitura ou o estado à direita. Use até 60 caracteres para valores e 40 para indicadores. A página aguarda a rolagem mais longa.</p></details>
 <label>Buscar medição<input id="lcdSearch" type="search" placeholder="Digite o modelo ou o canal, por exemplo 135 ou GAS_001"></label>
 <div class="actions" id="lcdMatches"></div>
 <p class="smallnote" id="lcdSearchStatus" role="status"></p>
@@ -332,6 +332,9 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <button type="button" id="mqClearBaseline">LIMPAR REFERÊNCIA</button>
 </div>
 <p id="mqMonitorValues" class="smallnote"></p>
+<h3>Estabilização do sinal · últimos 60 s</h3>
+<p id="mqStats"></p>
+<p class="smallnote">O maior desvio absoluto da média deve ficar em até 5% com pelo menos 5 leituras ao longo de 40 s. A estabilidade elétrica não confirma o aquecimento do sensor nem a qualidade do ambiente. Proteja o ADC do ESP32 com divisor adequado se o módulo usa 5 V.</p>
 <section id="airPanel" hidden>
 <h3>MQ-135 · Variação do sinal no ar</h3>
 <p class="smallnote">Com o sensor estabilizado, mantenha o ambiente ventilado durante a coleta. A referência fica neste navegador. Recalibre ao trocar o sensor ou o divisor.</p>
@@ -545,21 +548,41 @@ function airEnabled(slot){
   try{return (localStorage.getItem(c.key+":on")??(storedAir(slot)?"1":"0"))==="1";}
   catch{return false;}
 }
-function airRating(value,ref){
+function validBands(a,b){
+  return Number.isInteger(a)&&Number.isInteger(b)&&a>0&&a<b&&b<=255;
+}
+function airBands(slot){
+  try{
+    const [a,b]=JSON.parse(localStorage.getItem(airChannel(slot).key+":bands"));
+    if(validBands(a,b))return [a,b];
+  }catch{}
+  return [10,30];
+}
+function bandInfo(slot){
+  const [a,b]=airBands(slot);
+  return "BOA abaixo de "+a+"% · REGULAR de "+a+"% até menos de "+b+"% · RUIM a partir de "+b+"%.";
+}
+function airRating(value,ref,slot){
+  const [a,b]=airBands(slot);
   const delta=Math.abs(value/ref-1);
-  return delta+1e-7<0.10?"BOA":delta+1e-7<0.30?"REGULAR":"RUIM";
+  return (delta+1e-7)*100<a?"BOA":(delta+1e-7)*100<b?"REGULAR":"RUIM";
 }
 function refreshAirInputs(){
   for(const panel of document.querySelectorAll("#mqConverterUnits [data-mode=air]")){
     const slot=Number(panel.dataset.slot),c=airChannel(slot);
     const active=airEnabled(slot),ref=storedAir(slot);
     const check=panel.querySelector(".air-enable");
+    const [a,b]=airBands(slot);
+    panel.querySelector(".air-low").value=a;
+    panel.querySelector(".air-high").value=b;
+    panel.querySelector(".air-bands").textContent=bandInfo(slot);
+    panel.querySelector(".air-note").textContent="";
     check.checked=active;check.disabled=!c;
     panel.querySelector(".air-controls").hidden=!active;
     panel.querySelector(".air-ref").value=ref.replace(".",",");
     panel.querySelector(".air-result").textContent=!c?"Informe o serial e ative o canal.":!active?"Ative para classificar o sinal no Monitor USB ou no display.":ref?"Referência salva neste navegador para "+c.id+".":"Calibre por USB ou informe a tensão medida.";
   }
-  renderAir(activeMqSample());
+  showStats();renderAir(activeMqSample());
   document.dispatchEvent(new Event("airReference"));
 }
 function airMessage(slot,msg){
@@ -595,7 +618,18 @@ function airSection(slot){
       <div class="actions"><button type="button" class="air-auto">Calibrar automaticamente · 60 s</button></div>
       <label>Referência em ar limpo · tensão no ADC (V)<input class="air-ref" inputmode="decimal" placeholder="Média automática ou valor medido"></label>
       <div class="actions"><button type="button" class="air-save">Guardar referência</button><button type="button" class="air-clear">Limpar referência</button></div>
-      <p class="smallnote"><b>BOA</b> abaixo de 10% de desvio · <b>REGULAR</b> de 10% até menos de 30% · <b>RUIM</b> a partir de 30%. Escala experimental da tensão. Não mede IQAr nem garante que o ar seja seguro.</p>
+      <p class="air-stats smallnote">Acompanhe a estabilização no Monitor USB ou durante a calibração.</p>
+      <strong>Faixas de desvio absoluto da referência</strong>
+      <p class="air-bands"></p>
+      <details><summary>Ajustar faixas (opcional)</summary>
+        <div class="config-grid">
+          <label>REGULAR a partir de (%)<input type="number" min="1" max="254" step="1" class="air-low"></label>
+          <label>RUIM a partir de (%)<input type="number" min="2" max="255" step="1" class="air-high"></label>
+        </div>
+        <div class="actions"><button type="button" class="air-apply">Guardar faixas</button><button type="button" class="air-default">Restaurar padrão (10% e 30%)</button></div>
+        <p class="air-note smallnote" role="status"></p>
+      </details>
+      <p class="smallnote">Escala experimental da tensão. Não mede IQAr nem garante que o ar seja seguro.</p>
     </div><p class="air-result smallnote" role="status"></p>`;
   panel.querySelector("summary").textContent=yfRaw(slot,"id")+" · Qualidade do ar (MQ-135)";
   panel.querySelector(".air-enable").onchange=e=>{
@@ -607,6 +641,29 @@ function airSection(slot){
     refreshAirInputs();
     if(!airEnabled(slot))airMessage(slot,"Desativado no navegador. Para atualizar o display da placa, salve as linhas novamente.");
   };
+  const note=panel.querySelector(".air-note");
+  const saveBands=reset=>{
+    const c=airChannel(slot);
+    if(!c)return;
+    const a=panel.querySelector(".air-low").valueAsNumber,b=panel.querySelector(".air-high").valueAsNumber;
+    if(!reset&&!validBands(a,b)){
+      note.textContent="Use inteiros de 1 a 255. O limite de REGULAR deve ser menor que o de RUIM.";return;
+    }
+    try{
+      if(reset)localStorage.removeItem(c.key+":bands");
+      else localStorage.setItem(c.key+":bands",JSON.stringify([a,b]));
+    }catch{note.textContent="Falha ao guardar as faixas.";return;}
+    const [low,high]=airBands(slot);
+    panel.querySelector(".air-low").value=low;
+    panel.querySelector(".air-high").value=high;
+    panel.querySelector(".air-bands").textContent=bandInfo(slot);
+    renderAir(activeMqSample());
+    document.dispatchEvent(new Event("airReference"));
+    note.textContent="Faixas aplicadas neste navegador. Para atualizar a placa, salve o display novamente por USB.";
+  };
+  panel.querySelector(".air-apply").onclick=()=>saveBands(false);
+  panel.querySelector(".air-default").onclick=()=>saveBands(true);
+  for(const input of panel.querySelectorAll(".air-low,.air-high"))input.oninput=()=>note.textContent="Clique em Guardar faixas para aplicar.";
   const input=panel.querySelector(".air-ref");
   input.oninput=()=>airMessage(slot,"Guarde a referência para aplicar o valor digitado.");
   panel.querySelector(".air-save").onclick=()=>{
@@ -664,7 +721,9 @@ function renderAir(s){
   try{
     const c=matchingChannel(s);
     const ref=Number(c?storedAir(c.slot):localStorage.getItem(airKey(s)));
-    const rating=c&&airEnabled(c.slot)&&monitorRunning&&ref>0&&s.value>0?airRating(s.value,ref)+" · ":"";
+    const last=mqHistory.get(airKey(s))?.at(-1);
+    if(monitorRunning&&(!last||performance.now()-last.t>15000)){output.textContent="Aguardando leituras recentes…";return;}
+    const rating=c&&airEnabled(c.slot)&&monitorRunning&&ref>0&&s.value>0?airRating(s.value,ref,c.slot)+" · ":"";
     output.textContent=ref>0&&Number.isFinite(ref)
       ?rating+"Referência "+voltage(ref)+" · "+(!monitorRunning?"Monitor parado":s.value<=0?"Entrada no limite inferior":"Variação da tensão "+((s.value/ref-1)*100).toLocaleString("pt-BR",{maximumFractionDigits:1,signDisplay:"always"})+"%")
       :"Sem referência para esta entrada.";
@@ -688,7 +747,7 @@ $("airStart").onclick=()=>{
     if(elapsed<60000)return;
     if(v.length<5||run.last-run.first<40000)return stopAir("Amostras insuficientes. Grave o modo local RV08, reinicie e repita no Monitor USB com leituras a cada 5 s.");
     const mean=v.reduce((a,b)=>a+b,0)/v.length;
-    if(!(mean>0)||mean>(sample.ads?6.144:3.3)||v.some(x=>x<=0||Math.abs(x-mean)>mean*0.05))
+    if(!(mean>0)||mean>(sample.ads?6.144:3.3)||v.some(x=>x<=0||x>(sample.ads?6.144:3.3)||Math.abs(x-mean)>mean*(0.05+1e-11)))
       return stopAir("Sinal inválido ou instável. Confira a entrada e aguarde a estabilização.");
     try{localStorage.setItem(run.key,String(mean));}
     catch{return stopAir("Não foi possível salvar neste navegador.");}
@@ -704,7 +763,39 @@ $("airReset").onclick=()=>{
   try{localStorage.removeItem(airKey(s));refreshAirInputs();}catch{$("airStatus").textContent="Falha ao limpar a referência.";}
   renderAir(s);
 };
+const mqHistory=new Map();
+function collectStats(samples){
+  const now=performance.now(),live=new Set();
+  for(const sample of samples.values()){
+    const key=airKey(sample);live.add(key);
+    let list=(mqHistory.get(key)||[]).filter(x=>now-x.t<=60000);
+    if(list.length&&now-list.at(-1).t>15000)list=[];
+    list.push({t:now,v:sample.value});mqHistory.set(key,list);
+  }
+  for(const key of mqHistory.keys())if(!live.has(key))mqHistory.delete(key);
+}
+function statsText(key,ads){
+  const now=performance.now(),list=(mqHistory.get(key)||[]).filter(x=>now-x.t<=60000);
+  if(!monitorRunning)return "Abra o Monitor USB para acompanhar a estabilização.";
+  if(!list.length||now-list.at(-1).t>15000)return "Aguardando leituras recentes…";
+  const v=list.map(x=>x.v),mean=v.reduce((a,b)=>a+b,0)/v.length;
+  const low=Math.min(...v),high=Math.max(...v);
+  const deviation=mean>0?100*Math.max(high-mean,mean-low)/mean:Infinity;
+  const span=list.at(-1).t-list[0].t;
+  const state=low<=0||high>(ads?6.144:3.3)?"Sinal inválido":v.length<5||span<40000?"Coletando":deviation<=5+1e-9?"Sinal estável":"Sinal instável";
+  return state+" · "+v.length+" leituras em "+Math.floor(span/1000)+" s · Atual "+voltage(v.at(-1))+" · Mínima "+voltage(low)+" · Máxima "+voltage(high)+" · Média "+voltage(mean)+" · Desvio máximo "+(isFinite(deviation)?deviation.toFixed(2).replace(".",",")+"%":"—");
+}
+function showStats(){
+  const sample=activeMqSample();
+  $("mqStats").textContent=sample?statsText(airKey(sample),sample.ads):"Aguardando leituras…";
+  for(const panel of document.querySelectorAll("#mqConverterUnits [data-mode=air]")){
+    const c=airChannel(Number(panel.dataset.slot));
+    panel.querySelector(".air-stats").textContent=c?statsText(c.key,c.ads):"";
+  }
+}
+setInterval(()=>{if(monitorRunning){showStats();renderAir(activeMqSample());}},1000);
 function renderMqValues(){
+  showStats();
   renderAir(activeMqSample());
   const sample=activeMqSample();
   $("mqCaptureBaseline").disabled=!sample||!monitorRunning;
@@ -757,6 +848,7 @@ function updateMqMonitor(packet,sensors){
   const changed=device!==mqDevice||nextKey!==oldKey;
   mqDevice=device;
   mqSamples=samples;
+  if(monitorRunning)collectStats(samples);
   const air=activeMqSample();
   if(airRun&&air&&airRun.key===airKey(air)&&monitorRunning){
     airRun.last=performance.now();
@@ -2464,7 +2556,7 @@ $("monitorOpen").onclick=async()=>{
     }catch(_){}
 
     clearSerialReadings();
-    monitorRunning=true;
+    mqHistory.clear();monitorRunning=true;
     if(airRequest)airRequest.timeout=setTimeout(()=>endRequest("Sem leituras. Grave o modo local e reinicie a placa."),25000);
     setMonitorPause(false);
     $("monitorPause").disabled=false;
@@ -2491,7 +2583,7 @@ $("monitorOpen").onclick=async()=>{
       try{await monitorPort.close()}catch(_){}
       monitorReader=null;
       monitorPort=null;
-      monitorRunning=false;
+      monitorRunning=false;showStats();
       endRequest("Conexão USB encerrada.");
       renderMqValues();
       setMonitorPause(false);
@@ -2513,7 +2605,7 @@ $("monitorOpen").onclick=async()=>{
 };
 
 $("monitorClose").onclick=async()=>{
-  monitorRunning=false;
+  monitorRunning=false;showStats();
   renderMqValues();
   $("monitorClose").disabled=true;
   try{await monitorReader?.cancel()}catch(_){}
@@ -2828,7 +2920,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       const defaultLabel=air?(moving?"Resposta MQ-135":"Resp. MQ"):choices.get(row.id).example.split(/ -?\d+(?:\.\d+)?(?: |$)/)[0];
       const {end}=animateName(row,preview,name||defaultLabel,row.invalid?"--":air?"REGULAR":"NA FAIXA");
       status.classList.toggle("lcdError",row.invalid);
-      status.textContent=air?"Prévia simulada. Desvio da tensão em relação à referência medida. BOA abaixo de 10% de desvio, REGULAR de 10% até menos de 30%, RUIM a partir de 30%. Não mede IQAr nem garante ar seguro.":"Informe mínimo e máximo na unidade do sensor. O display mostra ABAIXO, NA FAIXA ou ACIMA.";
+      status.textContent=air?"Prévia simulada. Desvio da tensão em relação à referência medida. "+bandInfo(channelNumber(row.id)-32)+" Não mede IQAr nem garante ar seguro.":"Informe mínimo e máximo na unidade do sensor. O display mostra ABAIXO, NA FAIXA ou ACIMA.";
       if(air&&row.invalid)status.textContent=airId(row).length>20?"Use ID de até 20 caracteres.":"Calibre ou informe uma tensão de referência válida.";
       if(invalidName)status.textContent="Use até 40 caracteres simples, sem | ou ~.";
       else if(moving||name)status.textContent=(moving&&end<=0?"O nome cabe na linha. Para ver movimento, use um nome mais longo. ":"")+status.textContent;
@@ -3001,7 +3093,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       for(const row of selected)if(row.kind==="2"){
         const slot=channelNumber(row.id)-32;
         if(!airEnabled(slot)||!storedAir(slot))throw Error("Confira a referência do MQ-135 em Conversores.");
-        row.ref=storedAir(slot);
+        row.ref=storedAir(slot);row.bands=airBands(slot);
       }
       const ids=selected.map(row=>pair(channelNumber(row.id)));
       if(!off&&selected.some(row=>row.invalid))throw Error("Confira os campos da prévia.");
@@ -3028,11 +3120,15 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
             row.kind==="1"?"T"+pair(i)+"|"+decimal(row.low)+"|"+decimal(row.high):
             prefix+"|"+encode(row.name)+"|"+encode(row.unit);
           const ack=await command(line);
+          if(ack==="LCD|ROW"&&row.kind==="2"&&(row.bands[0]!==10||row.bands[1]!==30)){
+            const limits=await command("A"+pair(i)+row.bands.map(n=>String(n).padStart(3,"0")).join(""));
+            if(limits!=="LCD|ROW")throw Error("Faixas recusadas. Atualize o firmware para RV08.6 e salve novamente. Configuração anterior mantida.");
+          }
           if(ack==="LCD|ROW"&&row.kind!=="0"&&(Number(row.speed)||row.indicatorName.trim())){
             const motion=await command("M"+pair(i)+row.speed+pair(row.pause)+"|"+encode(row.indicatorName));
-            if(motion!=="LCD|ROW")throw Error("Movimento recusado. Atualize o mesmo perfil para RV08.5 na Etapa 2 e salve o display novamente. A configuração anterior foi mantida.");
+            if(motion!=="LCD|ROW")throw Error("Movimento recusado. Atualize o mesmo perfil para RV08.6 na Etapa 2 e salve o display novamente. A configuração anterior foi mantida.");
           }
-          if(ack!=="LCD|ROW"&&isMessage(row.id))throw Error("Texto recusado. Atualize o mesmo perfil para RV08.5 na Etapa 2 e salve novamente.");
+          if(ack!=="LCD|ROW"&&isMessage(row.id))throw Error("Texto recusado. Atualize o mesmo perfil para RV08.6 na Etapa 2 e salve novamente.");
           if(ack!=="LCD|ROW"&&Number(row.speed))throw Error("Rolagem recusada. Confira o firmware RV08 e a linha "+(i+1)+".");
           if(ack!=="LCD|ROW")throw Error("Falha ao enviar a linha "+(i+1)+". Configuração anterior mantida.");
         }
