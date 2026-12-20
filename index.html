@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TESTE BUFFER R02 · SENS Installer NEXT — CATÁLOGO2.18 · Gravador Web R01</title>
+<title>SENS Instrumentação — CATÁLOGO2.18 · Base RV07.2 · LCD 2004A e 1602 I²C BUFFER-R03 · Supervisório</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -67,10 +67,22 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 #wiringDialog h2{margin:0}
 #wiringSignals{display:flex;flex-wrap:wrap;gap:4px 24px;padding-left:20px;font-size:.84rem}
 #wiringNotice{padding:8px;background:#f3f7f5;border-radius:6px}
+#lcdPanel{min-width:0}
+#lcdRows code{grid-column:1/-1;display:block;width:20ch;max-width:100%;box-sizing:content-box;padding:6px 9px;border-radius:5px;background:#133d35;color:#dcffac;font:16px monospace;white-space:pre}
+#lcdRows>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:10px}
+#lcdRows select{min-width:0;width:100%}
+#lcdRows button,#lcdOff{background:#fff;color:#205514;border:1px solid #adbfaf;padding:9px}
+#lcdMsg{font-weight:600}
+#lcdRows>div{border-bottom:1px solid #d6e3dc;padding:8px 0 14px;grid-template-columns:minmax(0,1fr) auto}
+#lcdRows .lcdFields{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:10px}
+#lcdRows .lcdFields label,#lcdRows .lcdFields input{width:100%;min-width:0}
+#lcdRows small{grid-column:1/-1;color:#446055}
+#lcdRows small.lcdError{color:#a02719;font-weight:700}
+@media(max-width:560px){#lcdRows .lcdFields{grid-template-columns:1fr 1fr}#lcdRows .lcdFields label:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header><h1>SENS INSTALLER NEXT</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · Gravador Web R03 · Recuperação com alternativa individual<br>Supervisório R5 e R4 · buffer corrigido em todos os perfis</div></header>
+<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · Base RV07.2 · LCD 2004A e 1602 I²C BUFFER-R03 · Supervisório</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -80,11 +92,13 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <label>Serial / ID SENS<input id="serial" placeholder="Ex.: SENS-006"></label>
 <label>Projeto<input id="project" placeholder="Ex.: Projeto Ambiental"></label>
 <label>Local<input id="location" placeholder="Ex.: Área experimental 1"></label>
-<label>URL da SENS Platform<input id="platformUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+<label>URL da SENS Plataforma<input id="platformUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
 <label>Papel<select id="role"><option value="NORMAL">NORMAL</option><option value="AFERIR">AFERIR</option><option value="REFERENCIA">REFERÊNCIA</option></select></label>
 <label>Intervalo de envio<select id="sendSec"><option value="60">1 minuto</option><option value="300">5 minutos</option><option value="600">10 minutos</option><option value="900">15 minutos</option><option value="1800">30 minutos</option></select></label>
-</div><label class="checkitem" style="margin-top:10px"><input type="checkbox" id="syncPlatform" checked> Sincronizar intervalo com a SENS Platform</label></fieldset>
+</div><label class="checkitem" style="margin-top:10px"><input type="checkbox" id="syncPlatform" checked> Sincronizar intervalo com a SENS Plataforma</label></fieldset>
 <details class="config-group" id="sensorCatalog"><summary>CATÁLOGO DE SENSORES</summary><div class="catalog-grid">
+
+
 <details class="config-group catalog-menu" data-control="s_dht22"><summary>DHT22 <span class="catalog-state"></span><span class="catalog-quantity">Temperatura • Umidade</span></summary><label class="checkitem"><input type="checkbox" id="s_dht22" checked> Usar DHT22</label><div class="config-grid"><label>GPIO de dados<select id="dhtpin"><option value="4" selected>GPIO4</option><option value="13">GPIO13</option><option value="14">GPIO14</option><option value="16">GPIO16</option><option value="17">GPIO17</option><option value="18">GPIO18</option><option value="19">GPIO19</option><option value="21">GPIO21</option><option value="22">GPIO22</option><option value="23">GPIO23</option><option value="25">GPIO25</option><option value="26">GPIO26</option><option value="27">GPIO27</option><option value="32">GPIO32</option><option value="33">GPIO33</option></select></label><label>Intervalo de leitura (ms)<input id="i_dht" type="number" min="100" max="3600000" value="5000"></label></div><div class="config-grid"><label>ID manual do DHT22 adicional (opcional)<input id="dhtManualId" maxlength="27" placeholder="Ex.: DHT_ENTRADA"></label></div>
 <div class="actions"><button type="button" id="addDht">ADICIONAR DHT22</button></div>
 <p class="smallnote" id="dhtStatus" role="status">Cada unidade adicional usa um GPIO e dois slots, um por grandeza.</p><div id="dhtInstances"></div>
@@ -131,6 +145,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </details>
 </details>
 
+<p class="smallnote">Usa display LCD? Configure as linhas na <a href="#etapa-lcd">Etapa 4</a>, depois de gravar os sensores.</p>
 <details id="rtcWiring" class="config-group" open><summary>Relógio e operação sem internet</summary>
 <label class="checkitem rtc-option"><input type="checkbox" id="rtcEnabled"> <b>Usar RTC com bateria — DS3231 (opcional)</b></label>
 <p class="smallnote">Preserva a hora UTC ao desligar e ligar sem rede. O NTP tem prioridade e ajusta o RTC automaticamente. Sem módulo, deixe desmarcado.</p>
@@ -202,32 +217,28 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <div class="step">ETAPA 2 — INSTALAÇÃO</div><h2>Instale o SENS</h2>
 <p class="note">O Wi‑Fi automático do ESP Web Tools está desativado nesta versão. Terminada a instalação, use a Etapa 3: ela grava automaticamente o Nome + Serial já salvos e, na mesma conexão USB, segue para a rede.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-catalogo2-18-do-zero-buffer-r03.json"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-catalogo2-18-preservar-buffer-r03.json"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv072-lcd"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv072-lcd"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
 <details class="config-group">
 <summary>Supervisório M79 · ESP32 clássico</summary>
-<p class="smallnote">Versão de teste BUFFER-R02: atualiza a recuperação de fila cheia e mantém o Supervisório. Para vincular automaticamente uma placa, abra o Gravador pelo menu SENS → Supervisório → Abrir Gravador vinculado, na planilha.</p>
+<p class="smallnote">O firmware de instalação já inclui o Supervisório. Para vincular automaticamente uma placa, abra o Gravador pelo menu SENS → Supervisório → Abrir Gravador vinculado, na planilha.</p>
 <p class="smallnote">No firmware padrão, a Saída 1 usa GPIO26 em nível alto quando o pino estiver livre. O acionamento depende de uma regra habilitada na plataforma.</p>
 <details class="config-group">
 <summary>Firmware para 4 relés · R5 e R4 · ativo alto ou baixo</summary>
 <p class="smallnote"><b>R5 · Supervisório independente</b> — publique o receptor R01.6 ou posterior antes de gravar. As quatro saídas enviam o estado no mesmo lote.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto-buffer-r03.json"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo-buffer-r03.json"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv072-lcd"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv072-lcd"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 <p class="smallnote"><b>R4 · Informes individuais</b></p>
 <p class="smallnote">Saídas 1–4: GPIO26, GPIO25, GPIO27 e GPIO14. Selecione a polaridade da placa de relés. Na atualização de um ESP32 já configurado, deixe “Erase device” desmarcado. Faça o primeiro teste com a carga final desconectada.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto-buffer-r03.json"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo-buffer-r03.json"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv072-lcd"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv072-lcd"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 </details>
-<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar-buffer-r03.json"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv072-lcd"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
 <p class="smallnote">Para recuperar de “invalid header”, use Recuperar boot e deixe “Erase device” desmarcado.</p>
-<details class="config-group"><summary>Comparar leituras com o firmware anterior</summary>
-<p class="smallnote">Para diagnosticar sensores, mantenha a carga desconectada e deixe “Erase device” desmarcado. Esta opção instala a aplicação CATÁLOGO2.18 sem Supervisório, com recuperação do buffer R02, preservando a configuração da placa.</p>
-<esp-web-install-button manifest="manifest-catalogo2-18-diagnostico-buffer-r03.json"><button slot="activate">TESTAR FIRMWARE ANTERIOR</button></esp-web-install-button>
-</details>
 </details>
 <div style="margin-top:8px;font-size:.88rem;line-height:1.35">
   <strong>ATUALIZAR — PRESERVAR DADOS:</strong> mantém NVS/identidade do equipamento
@@ -244,8 +255,26 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <div id="cfgstatus" class="status">Aguardando instalação e conexão com o ESP32.</div>
 </section>
 
+<section class="card" id="etapa-lcd">
+<div class="step">ETAPA 4 — CONFIGURAR LCD (OPCIONAL)</div>
+<h2>Display LCD 2004A ou 1602</h2>
+<p class="note">Conclua a Etapa 3 antes de salvar o LCD. Se o equipamento não usa LCD, siga direto para a <a href="#wifiCard">Etapa 5 — Wi‑Fi</a>.</p>
+<details class="config-group" id="lcdPanel" open><summary>Recurso • Display LCD 20 × 4 ou 16 × 2 • I²C</summary>
+<p>PCF8574T • SDA/SCL <span data-pin-list="isda,iscl"></span>. Use conversor de nível bidirecional para barramento de 5 V. Confira os pinos salvos e o endereço antes de ativar.</p>
+<p class="smallnote">Feche o monitor serial, ajuste as linhas e clique em <strong>Salvar LCD por USB</strong>. A gravação do LCD é separada da configuração dos sensores. A abertura da porta pode reiniciar o ESP32.</p><div class="config-grid"><label>Modelo do LCD <select id="lcdModel"><option value="20">2004A · 20 × 4</option><option value="16">1602 · 16 × 2</option></select></label><label>Endereço <select id="lcdAddr"></select></label>
+<label>Segundos por página <input id="lcdSec" type="number" min="2" max="60" value="5"></label></div>
+<p>Deixe os campos vazios para manter o padrão. A unidade altera apenas o texto, sem converter o valor. O LCD mostra o texto sem acentos. Se a leitura crescer, o nome será abreviado para caber. Cada página mostra duas ou quatro linhas conforme o modelo. Para 16 × 2, grave o firmware RV07.2 antes de salvar. A prévia usa valores de exemplo. Em AUTO, escolha as posições DS18B20 que têm sondas conectadas.</p><p id="lcdEmpty" class="smallnote"></p>
+<p class="smallnote"><strong>Rolagem opcional por linha · RV07.2</strong> — Até 60 caracteres no nome. Valor e unidade ficam à direita. A página espera a leitura do nome mais longo. Para usar, atualize o firmware do mesmo perfil preservando os dados e depois salve o LCD por USB.</p>
+<div id="lcdRows"></div>
+<div class="actions"><button type="button" id="lcdAdd">Adicionar linha</button>
+<button type="button" id="lcdSave">Salvar LCD por USB</button>
+<button type="button" id="lcdOff">Desativar por USB</button></div>
+<p class="smallnote" id="lcdMsg" role="status">Atualize o firmware para usar os novos rótulos e canais de água e solo. O painel não lê a configuração do LCD salva na placa.</p>
+</details>
+</section>
+
 <section class="card" id="wifiCard">
-<div class="step">ETAPA 4 — REDE • ÚLTIMA ETAPA</div><h2>Configure o Wi‑Fi</h2>
+<div class="step">ETAPA 5 — REDE • ÚLTIMA ETAPA</div><h2>Configure o Wi‑Fi</h2>
 <p class="note">A configuração SENS termina completamente na Etapa 3. Para configurar a rede, clique em PREPARAR WI‑FI, selecione novamente a porta do ESP32 e então escolha uma rede detectada ou digite o SSID manualmente.</p>
 <label>Rede Wi‑Fi</label><select id="ssid"><option value="">Aguardando preparação da rede...</option></select>
 <label>SSID manual (se necessário)</label><input id="manual" placeholder="Digite apenas se a rede não aparecer acima">
@@ -266,7 +295,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </section>
 
 <section class="card" id="monitorCard">
-<div class="step">ETAPA 5 — MONITOR SENS</div><h2>Console serial do equipamento</h2>
+<div class="step">ETAPA 6 — MONITOR SENS</div><h2>Console serial do equipamento</h2>
 <p class="note">Conecte um ESP32 para acompanhar as leituras a 115200 bps. Apenas uma sessão pode usar a porta USB por vez.</p>
 <div class="actions">
 <button id="monitorOpen">ABRIR MONITOR</button>
@@ -292,6 +321,14 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <button type="button" id="mqClearBaseline">LIMPAR REFERÊNCIA</button>
 </div>
 <p id="mqMonitorValues" class="smallnote"></p>
+<section id="airPanel" hidden>
+<h3>MQ-135 · Variação do sinal no ar</h3>
+<p class="smallnote">Com o sensor estabilizado, mantenha o ambiente ventilado durante a coleta. A referência fica neste navegador. Recalibre ao trocar o sensor ou o divisor.</p>
+<strong id="airValue"></strong>
+<div class="actions"><button id="airStart" type="button">Calibrar em ar de referência · 60 s</button><button id="airReset" type="button">Limpar referência do ar</button></div>
+<p id="airStatus" role="status"></p>
+<p class="smallnote">Indicador experimental da tensão no ADC. Temperatura e umidade afetam o sinal. A porcentagem não mede concentração, IQAr ou segurança do ar. O envio da placa permanece inalterado.</p>
+</section>
 <p id="mqMonitorStatus" class="smallnote" role="status"></p>
 </details>
 <details class="config-group" id="serialReadings"><summary>Leituras do último pacote</summary>
@@ -309,7 +346,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <p id="wiringCaption" class="smallnote"></p>
 <a id="wiringOriginal" target="_blank" rel="noopener">Abrir imagem em tamanho original</a>
 </dialog>
-</main><footer>SENS Platform • SENS Installer</footer>
+</main><footer>SENS Instrumentação • SENS Plataforma</footer>
 
 <script type="module">
 import {SensImprov} from './sens-improv.js?v=rev04e-lux-total';
@@ -369,7 +406,7 @@ class SensConfigSerial15B {
         let n;
         while((n=this.buf.indexOf("\n"))>=0){
           const line=this.buf.slice(0,n).replace(/\r$/,''); this.buf=this.buf.slice(n+1);
-          if(line.startsWith("SENS15D|")||line.startsWith("SENSSUP|")) this.onLine(line);
+          if(line.startsWith("LCD|")||line.startsWith("SENS15D|")||line.startsWith("SENSSUP|")) this.onLine(line);
         }
       }
     }catch(e){if(this.running)this.log("Serial 15B encerrada: "+e);}
@@ -451,7 +488,7 @@ function setMonitorPause(paused){
   if(!paused){const box=$("monitor");box.scrollTop=box.scrollHeight;}
 }
 $("monitorPause").onclick=()=>setMonitorPause(!monitorPaused);
-const mqMonitorKey="sensMqMonitorAdjustmentsV1";
+const mqMonitorKey="sensInstrumentacaoMqV1";
 let mqAdjustments={};
 try{mqAdjustments=JSON.parse(localStorage.getItem(mqMonitorKey)||"{}")||{};}catch(_){}
 let mqSamples=new Map();
@@ -470,7 +507,61 @@ function storeMqAdjustment(sample,adjustment){
     renderMqValues();
   }catch(_){$("mqMonitorStatus").textContent="O navegador não conseguiu guardar o ajuste.";}
 }
+let airRun=null;
+function airKey(s){return JSON.stringify(["sensAir1",mqDevice,s.id,s.model,s.ads]);}
+function stopAir(message=""){
+  if(airRun)clearInterval(airRun.timer);
+  airRun=null;
+  $("airStatus").textContent=message;
+  $("airStart").textContent="Calibrar em ar de referência · 60 s";
+}
+function renderAir(s){
+  const visible=/^MQ-?135$/i.test(s?.model||"");
+  $("airPanel").hidden=!visible;
+  if(airRun&&(!visible||!monitorRunning||airRun.key!==airKey(s)))stopAir();
+  if(!visible)return;
+  $("airStart").disabled=!monitorRunning;
+  const output=$("airValue");
+  try{
+    const ref=Number(localStorage.getItem(airKey(s)));
+    output.textContent=ref>0&&Number.isFinite(ref)
+      ?"Referência "+voltage(ref)+" · "+(!monitorRunning?"Monitor parado":s.value<=0?"Entrada no limite inferior":"Variação da tensão "+((s.value/ref-1)*100).toLocaleString("pt-BR",{maximumFractionDigits:1,signDisplay:"always"})+"%")
+      :"Sem referência para esta entrada.";
+  }catch{output.textContent="Armazenamento local indisponível.";}
+}
+$("airStart").onclick=()=>{
+  if(airRun)return stopAir("Calibração cancelada.");
+  const s=activeMqSample();
+  if(!monitorRunning||!s)return;
+  const run=airRun={key:airKey(s),start:performance.now(),values:[]};
+  $("airStart").textContent="Cancelar calibração";
+  $("airStatus").textContent="Aguardando novas leituras…";
+  run.timer=setInterval(()=>{
+    const sample=activeMqSample();
+    if(!monitorRunning||!sample||airKey(sample)!==run.key)return stopAir();
+    const elapsed=performance.now()-run.start;
+    const v=run.values;
+    $("airStatus").textContent=Math.ceil((60000-elapsed)/1000)+" s restantes · "+v.length+" leituras";
+    if(elapsed<60000)return;
+    if(v.length<5||run.last-run.first<40000)return stopAir("Amostras insuficientes. Use um intervalo de até 10 s e tente novamente.");
+    const mean=v.reduce((a,b)=>a+b,0)/v.length;
+    if(!(mean>0)||v.some(x=>x<=0||Math.abs(x-mean)>mean*0.05))
+      return stopAir("Sinal inválido ou instável. Confira a entrada e aguarde a estabilização.");
+    try{localStorage.setItem(run.key,String(mean));}
+    catch{return stopAir("Não foi possível salvar neste navegador.");}
+    stopAir("Média salva com "+v.length+" leituras.");
+    renderAir(sample);
+  },500);
+};
+$("airReset").onclick=()=>{
+  stopAir();
+  const s=activeMqSample();
+  if(!s)return;
+  try{localStorage.removeItem(airKey(s));}catch{$("airStatus").textContent="Falha ao limpar a referência.";}
+  renderAir(s);
+};
 function renderMqValues(){
+  renderAir(activeMqSample());
   const sample=activeMqSample();
   $("mqCaptureBaseline").disabled=!sample||!monitorRunning;
   $("mqSaveDivider").disabled=!sample;
@@ -522,6 +613,12 @@ function updateMqMonitor(packet,sensors){
   const changed=device!==mqDevice||nextKey!==oldKey;
   mqDevice=device;
   mqSamples=samples;
+  const air=activeMqSample();
+  if(airRun&&air&&airRun.key===airKey(air)&&monitorRunning){
+    airRun.last=performance.now();
+    airRun.first??=airRun.last;
+    airRun.values.push(air.value);
+  }
   const panel=$("mqMonitor");
   const wasHidden=panel.hidden;
   panel.hidden=!samples.size;
@@ -532,7 +629,7 @@ function updateMqMonitor(packet,sensors){
     loadMqFields();
   }else renderMqValues();
 }
-$("mqMonitorChannel").onchange=loadMqFields;
+$("mqMonitorChannel").onchange=()=>{stopAir();loadMqFields();};
 $("mqSaveDivider").onclick=()=>{
   const sample=activeMqSample();
   if(!sample)return;
@@ -615,7 +712,7 @@ function appendMonitor(text){
 $("monitorShowDisabled").addEventListener("change",renderMonitor);
 
 function getSaved(){
-  try{return JSON.parse(localStorage.getItem("sensInstallerNEXTCONVERSORREV02")||"null")}catch(e){return null}
+  try{return JSON.parse(localStorage.getItem("sensInstrumentacaoRV072")||"null")}catch(e){return null}
 }
 function setStatus(id,text,kind=""){
   const e=$(id);e.textContent=text;e.className="status "+kind;
@@ -795,7 +892,7 @@ function wireCorrectionMenus(){
 function updateConverterCompatibilityNote(){
   const q=$("conv_qty")?.value||"co2";
   const warn=$("convCompat");
-  if(warn) warn.textContent=q==="co2"?"Compatibilidade do conversor legado preservada no FW03P.":"PREPARADO NO INSTALLER — esta grandeza ainda requer suporte no firmware para virar saída científica.";
+  if(warn) warn.textContent=q==="co2"?"Compatibilidade do conversor legado preservada no FW03P.":"PREPARADO NO SENS INSTRUMENTAÇÃO — esta grandeza ainda requer suporte no firmware para virar saída científica.";
 }
 
 function applyConverterProfile(){
@@ -878,7 +975,7 @@ function restoreFull(c){
   refreshCorrectionMenus();
   updateCatalogStates();
 }
-function clearNewConfig(){localStorage.removeItem("sensInstallerNEXTCONVERSORREV02");location.reload();}
+function clearNewConfig(){localStorage.removeItem("sensInstrumentacaoRV072");location.reload();}
 function fmtKv(x,kind){const o=kvObj(x||"");if(kind==="generic")return String(o.en)!=="1"?"DESATIVADO":`${o.id||"—"} • ${o.model||"—"} • ${o.qty||"—"} ${o.unit||""} • GPIO ${o.gpio||"—"} • fator ${o.factor||"—"}`;if(kind==="corr")return String(o.en)!=="1"?"DESATIVADA":`${o.sid||"—"} • ${o.qty||"—"} • y = ${o.a||1} × x + ${o.b||0} • Aferição ${o.cid||"—"}`;return Object.entries(o).map(([k,v])=>`${k}=${v}`).join(" • ")||"—";}
 function V(id,v){if($(id))$(id).value=v??"";}
 let nextFlowId=1, yfSlots=[], yfValid=true, yfEmptySlotConfigs=[];
@@ -1520,8 +1617,8 @@ function saveConfig(){
     bh1750:$("s_bh1750").checked,tsl2561:$("s_tsl2561").checked,tslAddress:Number($("tsladdr").value),apds:$("s_apds").checked,thermok:$("s_thermok").checked,
     gps:$("s_gps").checked,dsMode:parseInt($("dsMode").value,10)}};
   c.advanced=advForm();c.generics=Array.from({length:8},(_,i)=>genForm(i));c.corrections=Array.from({length:2},(_,i)=>corForm(i));
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:[?#].*)?$/.test(c.platformUrl)){setStatus("saved","Informe uma URL válida da implantação Web App da SENS Platform (https://script.google.com/macros/s/.../exec).","err");return;}
-  localStorage.setItem("sensInstallerNEXTCONVERSORREV02",JSON.stringify(c));
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:[?#].*)?$/.test(c.platformUrl)){setStatus("saved","Informe uma URL válida da implantação Web App da SENS Plataforma (https://script.google.com/macros/s/.../exec).","err");return;}
+  localStorage.setItem("sensInstrumentacaoRV072",JSON.stringify(c));
   setStatus("saved",`Configuração guardada.\nNome: ${name}\nSerial: ${serial}\nPapel: ${c.role}\nIntervalo: ${c.sendSec}s\nRTC DS3231: ${$("rtcEnabled").checked?"habilitado":"desabilitado"}`,"ok");
   return true;
 }
@@ -1617,7 +1714,7 @@ async function startWifiStage(){
   $("wifiStart").disabled=true;
   $("connect").disabled=true;
   $("rescan").disabled=true;
-  setStatus("wstatus","Abrindo a porta serial para a Etapa 4...");
+  setStatus("wstatus","Abrindo a porta serial para a Etapa 5...");
   try{
     if(!("serial" in navigator)) throw new Error("Este navegador não oferece Web Serial. Use Chrome ou Edge no computador.");
     port=await navigator.serial.requestPort();
@@ -2098,7 +2195,7 @@ $("apply").onclick=async()=>{
 ✓ CONFIGURAÇÃO SENS GRAVADA.
 ${linked?"✓ Vínculo enviado ao ESP32. A plataforma confirma quando o equipamento se conectar.":enrollment?"Vínculo do Supervisório pendente. Confirme a URL da planilha e o firmware atual.":""}
 
-Etapa 3 concluída. Configure o Wi‑Fi na Etapa 4, se necessário, e REINICIE o ESP32 para ativar as instâncias e os GPIOs salvos. A aquisição customizada permanece suspensa até reiniciar.`,"ok");
+Etapa 3 concluída. Se usar LCD, salve as linhas por USB na Etapa 4. Configure o Wi‑Fi na Etapa 5, se necessário, e REINICIE o ESP32 para ativar as instâncias e os GPIOs salvos. A aquisição customizada permanece suspensa até reiniciar.`,"ok");
     improv=null;
     port=null;
     $("wifiStart").disabled=false;
@@ -2236,6 +2333,7 @@ $("monitorClear").onclick=()=>{
 };
 
 function updateCatalogStates(){
+  queueMicrotask(()=>document.dispatchEvent(new Event("lcdCatalogChanged")));
   document.querySelectorAll(".catalog-menu[data-control]").forEach(menu=>{
     const control=$(menu.dataset.control);
     const on=control.type==="checkbox"?control.checked||(control.id==="s_dht22"&&dhtAdditionalSlots().some(i=>yfRaw(i,"en")==="1")):Number(control.value)>0;
@@ -2260,7 +2358,7 @@ document.querySelectorAll("[data-open-i2c]").forEach(link=>link.addEventListener
 
 function installWiringHelp(){
   const dialog=$("wiringDialog");
-  const cards=[...document.querySelectorAll(".catalog-menu"),$("rtcWiring")];
+  const cards=[...document.querySelectorAll(".catalog-menu"),$("rtcWiring"),$("lcdPanel")];
   const pin=key=>"GPIO"+$(key).value;
   const i2c=()=>["SDA → "+pin("isda"),"SCL → "+pin("iscl"),"GND comum"];
   const uart=(rx,tx)=>["TX do módulo → "+pin(rx)+" (RX)","RX do módulo → "+pin(tx)+" (TX)","GND comum"];
@@ -2321,6 +2419,8 @@ function installWiringHelp(){
             ["AO → divisor, se necessário → GPIO"+gpio,"GND comum"],conditioned,
           mqFiles[model]?"":"A imagem mostra o MQ-3 como referência da interface analógica. Confira os rótulos e a alimentação do "+model+"."));
       }
+      case "lcdPanel":
+        return [diagram("LCD 2004A · I²C","lcd2004a.svg",[...i2c(),"VCC → alimentação conforme o módulo"],"Para LCD e PCF8574T a 5 V, use conversor de nível bidirecional I²C entre o ESP32 (3,3 V) e o módulo (5 V). Nunca aplique 5 V nos GPIOs.","Desenho ilustrativo baseado na referência enviada. Confira as etiquetas do adaptador. Os GPIOs acima seguem a sua configuração.")];
       case "rtcWiring":
         return [diagram("DS3231","ds3231.webp",i2c(),"Confira a alimentação do módulo RTC e o nível dos pull-ups do barramento.")];
       case "s_aq0": {
@@ -2402,7 +2502,7 @@ const c=getSaved();
 updateCatalogStates();
 const mesmoEquipamento=!enrollment?.serial||
   (c?.serial===enrollment.serial&&c?.platformUrl?.replace(/\/$/,"")===enrollment.web);
-if(c&&mesmoEquipamento){restoreFull(c);setStatus("saved",`Guardado nesta versão do Installer:\nNome: ${c.name}\nSerial: ${c.serial}\nPapel: ${c.role||"NORMAL"}\nIntervalo: ${c.sendSec||60}s`,"ok");}
+if(c&&mesmoEquipamento){restoreFull(c);setStatus("saved",`Guardado no SENS Instrumentação:\nNome: ${c.name}\nSerial: ${c.serial}\nPapel: ${c.role||"NORMAL"}\nIntervalo: ${c.sendSec||60}s`,"ok");}
 else{setStatus("saved","Nova versão: nenhum preenchimento anterior foi importado. Configure este equipamento e clique em GUARDAR CONFIGURAÇÃO.");}
 if(enrollment){
   $("platformUrl").value=enrollment.web;
@@ -2424,6 +2524,196 @@ renderYFInstances();renderMQInstances();renderDhtInstances();refreshYFCatalogUI(
 Array.from({length:8},(_,i)=>i).forEach(i=>$(`g${i}_if`).dispatchEvent(new Event("change")));
 installWiringHelp();
 // Rev.03K: estado visual não é persistente. Todo F5 inicia os grupos recolhidos.
-document.querySelectorAll("details").forEach(d=>{ d.open=false; });
+document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; });
+{
+  const names=["Temperatura DHT22","Umidade DHT22","CO₂","Temperatura BMP180","Pressão BMP180","Temperatura BME280","Umidade BME280","Pressão BME280","Temperatura BME680","Umidade BME680","Pressão BME680","Gás BME680","Temperatura BMP388","Pressão BMP388","BH1750","TSL2561","Termopar K","Latitude","Longitude","Altitude GPS","Velocidade","Proximidade APDS","Altitude BMP180","Altitude BMP388"];
+  const controls=["dht22","dht22","t6613","bmp180","bmp180","bme280","bme280","bme280","bme680","bme680","bme680","bme680","bmp388","bmp388","bh1750","tsl2561","thermok","gps","gps","gps","gps","apds","bmp180","bmp388"];
+  const examples=[
+    "Temp DHT22 25.4 °C","UR DHT22 68.2 %","CO2 425 ppm","T BMP180 25.4 °C","P BMP180 1013.2 hPa",
+    "T BME280 25.4 °C","UR BME280 68.2 %","P BME280 1013.2 hPa","T BME680 25.4 °C","UR BME680 68.2 %",
+    "P BME680 1013.2 hPa","Gas 35.4 kOhm","T BMP388 25.4 °C","P BMP388 1013.2 hPa","BH1750 820.0 lx",
+    "TSL2561 820.0 lx","Tipo K 85.3 °C","Lat -23.55052 deg","Lon -46.63331 deg","Alt GPS 780.0 m","Vel 5.2 km/h",
+    "Prox 120","Alt BMP 780.0 m","Alt 388 780.0 m"
+  ];
+  function available(){
+    const list=new Map();
+    const include=(id,name,example)=>list.set(String(id),{name,example});
+    controls.forEach((key,i)=>{
+      if($("s_"+key).checked||(i===2&&$("s_converter").checked))include(i,names[i],examples[i]);
+    });
+    const mode=Number($("dsMode").value);
+    for(let i=1;i<=(mode===3?8:mode);i++)
+      include(23+i,"Temperatura DS18B20 "+i+(mode===3?" (AUTO)":""),"DS"+i+" 25.4 °C");
+    for(const i of yfAllSlots()){
+      if(yfRaw(i,"en")!=="1")continue;
+      const qty=yfRaw(i,"qty").trim(),unit=yfRaw(i,"unit").trim();
+      const id=yfRaw(i,"id").trim()||yfRaw(i,"model").trim();
+      if(!id||!qty)continue;
+      const prefix="G"+(i+1)+" "+qty.slice(0,5);
+      const line=prefix+" 12.34 "+unit;
+      include(32+i,"G"+(i+1)+" · "+id+" · "+qty,line.length<=20?line:prefix.slice(0,3)+" 12.34 "+unit.slice(0,5));
+    }
+    aquaticLabels.forEach((name,i)=>{
+      if(!$("s_aq"+i).checked)return;
+      const short=["pH","Solo","TDS","Turbidez"][i];
+      include(40+i,name+" · Tensão",short+" 1.250 V");
+      let calibrated=i===2;
+      if(!calibrated){
+        try{calibrated=aquaticForm(i).includes(",");}catch{calibrated=false;}
+      }
+      if(calibrated)include(44+i,name+" · "+["pH","Umidade","TDS","Turbidez"][i],
+        ["pH 7.12 pH","Solo 42.0 %","TDS 350.0 ppm","Turbidez 30.0 NTU"][i]);
+    });
+    return list;
+  }
+  for(let a=39;a>=32;a--)$("lcdAddr").add(new Option("0x"+a.toString(16),a));
+  const columns=()=>Number($("lcdModel").value);
+  const pageSize=()=>columns()===16?2:4;
+  $("lcdModel").onchange=()=>draw();
+  const rows=$("lcdRows");
+  let choices=new Map(), selected=[], edited=false, busy=false;
+  const fresh=id=>({id,name:"",unit:"",precision:"",speed:"0",pause:"2"});
+  function lcdText(text){
+    return text.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/º/g,"°").replace(/µ/g,"u");
+  }
+  const timers=new Map();
+  function previewLine(row,preview,status){
+    const parts=choices.get(row.id).example.match(/^(.*?) (-?\d+(?:\.\d+)?)(?: (.*))?$/);
+    const [,defName,number,defUnit=""]=parts||["","G"+(Number(row.id)-31),"12.34",""];
+    const label=lcdText(row.name)||defName,unit=lcdText(row.unit)||defUnit;
+    const value=row.precision===""?number:Number(number).toFixed(Number(row.precision));
+    const tail=value+unit;
+    const size=label.length+1+tail.length;
+    const bad=/[^ -}°]|[|]/.test(label+unit);
+    clearTimeout(timers.get(preview));
+    timers.delete(preview);
+    const moving=Number(row.speed)>0,width=columns()-1-tail.length;
+    preview.style.width=columns()+"ch";
+    row.invalid=bad||width<1||label.length>60||(!moving&&label.length>20);
+    const end=label.length-width,step=[0,500,300,150][Number(row.speed)];
+    function frame(pos){
+      preview.textContent=label.slice(pos,pos+Math.max(0,width))+" "+tail;
+      if(!row.invalid&&moving&&end>0){
+        const wait=pos===end?1000:step+(pos===0?Number(row.pause)*1000:0);
+        timers.set(preview,setTimeout(()=>frame(pos===end?0:pos+1),wait));
+      }
+    }
+    frame(0);
+    status.textContent=bad?"Use símbolos simples, sem | ou ~.":width<1?"Encurte a unidade ou reduza as casas decimais.":moving?
+      label.length+"/60 · "+(end>0?"Rolagem com valor fixo":"O nome cabe na linha"):
+      size+"/"+columns()+(label.length>20?" · Ative a rolagem para nomes acima de 20 caracteres.":size>columns()?" · Nome abreviado. Ative a rolagem para ler tudo.":"");
+    status.classList.toggle("lcdError",row.invalid);
+  }
+  function buttons(){
+    $("lcdAdd").disabled=busy||!choices.size||selected.length>=40;
+    $("lcdSave").disabled=busy||!selected.length||selected.some(row=>row.invalid);
+    $("lcdOff").disabled=busy;
+    for(const el of rows.querySelectorAll("select,input,button"))el.disabled=busy;
+  }
+  function draw(){
+    timers.forEach(t=>clearTimeout(t));timers.clear();
+    rows.replaceChildren();
+    $("lcdEmpty").hidden=selected.length>0;
+    $("lcdEmpty").textContent=choices.size?"Clique em Adicionar linha para escolher uma medição.":"Selecione um sensor no catálogo acima para liberar as medições.";
+    selected.forEach((row,i)=>{
+      const div=document.createElement("div"),sel=document.createElement("select"),del=document.createElement("button");
+      const title="Página "+(1+Math.floor(i/pageSize()))+" · Linha "+(i%pageSize()+1);
+      for(const [key,item] of choices)sel.add(new Option(item.name,key));
+      sel.value=row.id;
+      const preview=document.createElement("code"),status=document.createElement("small");
+      const fields=document.createElement("div");fields.className="lcdFields";
+      const update=()=>{previewLine(row,preview,status);buttons();};
+      function field(key,text,max){
+        const control=document.createElement(max?"input":"select");
+        control.className="lcd-"+key;
+        if(max){control.maxLength=max;control.placeholder="Padrão";}
+        else{
+          control.add(new Option("Padrão",""));
+          for(let n=0;n<=5;n++)control.add(new Option(n,n));
+        }
+        control.value=row[key];
+        const changed=()=>{edited=true;row[key]=control.value;update();};
+        control.oninput=control.onchange=changed;
+        const label=document.createElement("label");label.append(text,control);fields.append(label);
+      }
+      field("name","Nome no LCD",60);
+      field("unit","Unidade",8);
+      field("precision","Casas decimais",0);
+      function optionField(key,title,options){
+        const label=document.createElement("label"),select=document.createElement("select");
+        options.forEach((name,n)=>select.add(new Option(name,String(n))));
+        select.value=row[key];
+        select.onchange=()=>{edited=true;row[key]=select.value;update();};
+        label.append(title,select);fields.append(label);
+      }
+      optionField("speed","Rolagem do nome",["Desativada","Lenta","Normal","Rápida"]);
+      optionField("pause","Pausa inicial",Array.from({length:11},(_,n)=>n+" s"));
+      sel.onchange=()=>{edited=true;selected[i]=fresh(sel.value);draw();};
+      del.type="button";del.textContent="Remover";del.setAttribute("aria-label","Remover "+title);
+      del.onclick=()=>{edited=true;selected.splice(i,1);draw();};
+      const label=document.createElement("label");label.append(title,sel);
+      div.append(label,del,fields,preview,status);rows.append(div);
+      previewLine(row,preview,status);
+    });
+    buttons();
+  }
+  function sync(){
+    const next=available();
+    if(JSON.stringify([...next])===JSON.stringify([...choices]))return;
+    choices=next;
+    selected=edited?selected.filter(row=>choices.has(row.id)):[...choices.keys()].slice(0,4).map(fresh);
+    draw();
+  }
+  $("lcdAdd").onclick=()=>{
+    edited=true;
+    selected.push(fresh([...choices.keys()].find(id=>!selected.some(row=>row.id===id))??choices.keys().next().value));
+    draw();
+  };
+  for(const event of ["input","change","click"])document.addEventListener(event,e=>{
+    if(!$("lcdPanel").contains(e.target))queueMicrotask(sync);
+  });
+  $("lcdPanel").addEventListener("toggle",sync);
+  document.addEventListener("lcdCatalogChanged",sync);
+  draw();sync();
+  const pair=n=>String(n).padStart(2,"0");
+  async function save(off){
+    let tx;
+    const msg=$("lcdMsg");
+    try{
+      const seconds=Number($("lcdSec").value);
+      sync();
+      const ids=selected.map(row=>pair(row.id));
+      if(!off&&selected.some(row=>row.invalid))throw Error("Confira os campos da prévia.");
+      if(!off&&(!ids.length||!Number.isInteger(seconds)||seconds<2||seconds>60))throw Error("Escolha pelo menos uma linha e um intervalo de 2 a 60 segundos.");
+      const payload=off?"OFF":$("lcdAddr").value+pair(seconds)+ids.join("");
+      busy=true;edited=true;buttons();
+      if(!navigator.serial)throw Error("Use Chrome ou Edge em um computador com USB.");
+      tx=new SensConfigSerial15B(await navigator.serial.requestPort());
+      msg.textContent="Aguardando resposta por USB…";
+      await tx.open();
+      const command=cmd=>tx.expect("@LCD|"+cmd,r=>r.startsWith("LCD|")?r:undefined,30000);
+      const encode=text=>lcdText(text).replace(/°/g,"~");
+      let result;
+      if(off||(columns()===20&&!selected.some(row=>Number(row.speed)||row.name||row.unit||row.precision!=="")))result=await command(payload);
+      else{
+        result=await command((columns()===16?"D":"B")+payload);
+        if(result!=="LCD|READY")throw Error("Confira o firmware RV07.2 do LCD, o endereço e os pinos I²C.");
+        for(const [i,row] of selected.entries()){
+          const digits=row.precision===""?0:Number(row.precision)+1;
+          msg.textContent="Enviando linha "+(i+1)+" de "+selected.length+"…";
+          const prefix=Number(row.speed)?"S"+pair(i)+digits+row.speed+pair(row.pause):"R"+pair(i)+digits;
+          const ack=await command(prefix+"|"+encode(row.name)+"|"+encode(row.unit));
+          if(ack!=="LCD|ROW"&&Number(row.speed))throw Error("Rolagem recusada. Confira o firmware RV07.2 e a linha "+(i+1)+".");
+          if(ack!=="LCD|ROW")throw Error("Falha ao enviar a linha "+(i+1)+". Configuração anterior mantida.");
+        }
+        result=await command("C");
+      }
+      msg.textContent=({"LCD|OFF":"LCD desativado.","LCD|SAVED":"Configuração salva. Confira a leitura no LCD.","LCD|INVALID":"Confira endereço, pinos I²C, conflitos com outros sensores e linhas.","LCD|NVS":"Falha ao salvar na memória."})[result]||result;
+    }catch(e){msg.textContent=e.message;}
+    finally{await tx?.close();busy=false;buttons();}
+  }
+  $("lcdSave").onclick=()=>save(false);
+  $("lcdOff").onclick=()=>save(true);
+}
 </script>
 </body></html>

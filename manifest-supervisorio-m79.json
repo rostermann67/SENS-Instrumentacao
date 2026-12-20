@@ -1,0 +1,18 @@
+{
+  "name": "SENS Supervisório M79",
+  "version": "CATÁLOGO2.18 · Supervisório M79 · Web R04 · BUFFER-R03 · LCD2004A",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "firmware-supervisorio-m79/firmware.ino.bin?v=r04-lcd-formato",
+          "offset": 65536
+        }
+      ],
+      "improv": true
+    }
+  ]
+}

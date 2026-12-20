@@ -1,0 +1,30 @@
+{
+  "name": "SENS Supervisório R5 · 4 relés",
+  "version": "CATÁLOGO2.18 · Lote de saídas R5 · ativo baixo · Web RV07.2 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "firmware-2.18/firmware.ino.bootloader.bin?v=rv072-lcd",
+          "offset": 4096
+        },
+        {
+          "path": "firmware-2.18/firmware.ino.partitions.bin?v=rv072-lcd",
+          "offset": 32768
+        },
+        {
+          "path": "firmware-2.18/boot_app0.bin?v=rv072-lcd",
+          "offset": 57344
+        },
+        {
+          "path": "firmware-supervisorio-r5/low/firmware.ino.bin?v=rv072-lcd",
+          "offset": 65536
+        }
+      ],
+      "improv": true
+    }
+  ]
+}
