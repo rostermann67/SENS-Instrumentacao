@@ -1,6 +1,6 @@
 {
   "name": "SENS Instrumentação",
-  "version": "SENS NEXT CATÁLOGO2.18 · M79 · Web RV07.2 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem",
+  "version": "SENS NEXT CATÁLOGO2.18 · M79 · Web RV08 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem · OLED SSD1306",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "firmware-normal-m79/firmware.ino.merged.bin?v=rv072-lcd",
+          "path": "firmware-rv08/normal-merged.bin?v=rv08-1",
           "offset": 0
         }
       ],

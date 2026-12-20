@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" font-family="sans-serif" font-size="19">
+<rect width="680" height="350" rx="18" fill="#f4f9f6"/>
+<text x="28" y="40" font-weight="bold" fill="#174831">ESP32   /   OLED SSD1306 · I²C</text>
+<rect x="28" y="68" width="162" height="210" rx="12" fill="#203c36"/>
+<rect x="396" y="68" width="256" height="210" rx="12" fill="#164f76"/>
+<rect x="475" y="111" width="162" height="119" rx="5" fill="#091728"/>
+<g text-anchor="middle" fill="#b8f4ff"><text x="556" y="162">SENS</text><text x="556" y="192">128 × 64</text></g>
+<g fill="white"><text x="48" y="111">GND</text><text x="48" y="157">3V3</text><text x="48" y="203">SCL</text><text x="48" y="249">SDA</text><text x="410" y="111">GND</text><text x="410" y="157">VCC</text><text x="410" y="203">SCL</text><text x="410" y="249">SDA</text></g>
+<g stroke-width="5"><path d="M190 105H396" stroke="#17242c"/><path d="M190 151H396" stroke="#b63333"/><path d="M190 197H396" stroke="#b57500"/><path d="M190 243H396" stroke="#2470b6"/></g>
+<text x="28" y="318" fill="#174831" font-size="16">Confira os nomes dos pinos no módulo. A ordem física pode variar.</text>
+</svg>

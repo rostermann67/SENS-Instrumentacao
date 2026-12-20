@@ -1,6 +1,6 @@
 {
   "name": "SENS M79 · 4 relés",
-  "version": "CATÁLOGO2.18 · Supervisório · ativo baixo · HTTPS coordenado R4 · Web RV07.2 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem",
+  "version": "CATÁLOGO2.18 · Supervisório · ativo baixo · HTTPS coordenado R4 · Web RV08 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem · OLED SSD1306",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -20,7 +20,7 @@
           "offset": 57344
         },
         {
-          "path": "firmware-rele-m79/low/firmware.ino.bin?v=rv072-lcd",
+          "path": "firmware-rv08/r4-low.bin?v=rv08-1",
           "offset": 65536
         }
       ],
