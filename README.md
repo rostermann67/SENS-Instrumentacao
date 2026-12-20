@@ -1,4 +1,4 @@
-# SENS Instrumentação · RV08
+# SENS Instrumentação · RV08.1
 
 [Abra a interface](https://rostermann67.github.io/SENS-Instrumentacao/) em Chrome ou Edge com Web Serial. A RV08 foi desenvolvida sobre o [Gravador RV07.2](https://github.com/rostermann67/SENS-Gravador-Web/tree/03ca8af50fd08a887fdd376a07984cc3975fe424). A gravação pelo navegador precisa de acesso aos arquivos do site. O ESP32 configurado em modo local pode trabalhar sem internet e sem computador.
 
@@ -18,7 +18,13 @@ Em **Apresentação**, escolha valor e unidade ou indicador por limites. O inter
 
 ## MQ-135
 
-Use o canal de tensão original, com ID de até 20 caracteres. Aguarde a estabilização em ambiente de referência. No modo local, abra o Monitor USB, selecione o canal MQ-135 e inicie a coleta de 60 segundos. O navegador exige ao menos cinco amostras novas abrangendo 40 segundos e rejeita zero ou desvios superiores a 5% da média. Anote a referência ADC em volts, feche o Monitor e escolha o mesmo canal na Etapa 4. Em **Apresentação**, escolha **MQ-135 · variação do ar**, informe a média e salve o display por USB.
+A RV08.1 atualiza a interface e mantém o firmware RV08. Quem já gravou esse firmware pode pular a reinstalação.
+
+1. Cadastre o MQ-135 com ID de até 20 caracteres, escolha a entrada, grave o modo local na Etapa 3 e reinicie. Aguarde a estabilização em ambiente ventilado.
+2. Em **Resposta e concentração · Família MQ**, abra **Qualidade do ar (MQ-135)** no canal desejado. As duas curvas anteriores podem ficar em branco.
+3. Clique em **Calibrar automaticamente · 60 s** e escolha a porta USB. A coleta começa com o primeiro pacote do canal. O navegador precisa de cinco novas amostras em pelo menos 40 segundos. Zero ou desvio acima de 5% da média invalida a coleta e preserva a referência anterior. O monitor aberto pela calibração fecha ao terminar. Se já estava aberto, feche-o antes de gravar o display.
+4. Se já mediu a referência, digite a tensão ADC em volts e clique em **Guardar referência**. A calibração automática já salva a média. A referência é local ao navegador, serial, canal e entrada configurada. Confira se o pino configurado corresponde à placa.
+5. Clique em **Usar no display → Etapa 4**. Confira modelo e endereço, depois clique em **Salvar display por USB**. O indicador também recupera a referência quando escolhido na lista de apresentação. Após trocar sensor, pino ou divisor, refaça a calibração e grave novamente o display.
 
 O Monitor apresenta a variação com sinal. O display compara a magnitude da variação com a referência. Abaixo de 10% mostra ESTAVEL, de 10% até menos de 30% mostra ALTERADO e a partir de 30% mostra VAR. ALTA. São faixas experimentais da tensão. Temperatura e umidade influenciam o resultado. Não use para decidir se o ar é seguro ou para medir IQAr ou ppm. Recalibre e regrave o display após trocar sensor, entrada ou divisor. Limpar a referência do navegador não apaga a da placa.
 
