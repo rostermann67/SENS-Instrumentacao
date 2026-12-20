@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.6 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
+<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.7 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -86,7 +86,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.6 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
+<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.7 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -332,6 +332,17 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <button type="button" id="mqClearBaseline">LIMPAR REFERÊNCIA</button>
 </div>
 <p id="mqMonitorValues" class="smallnote"></p>
+<section class="config-group" id="mqWarm">
+<h3>Família MQ · Condições de operação</h3>
+<p class="smallnote">O tempo estimado usa o relógio do ESP32 e pressupõe que o sensor ligou junto com a placa. Se o sensor ligou depois, reinicie a contagem. O software não mede a temperatura do aquecedor.</p>
+<p id="warmModel"></p>
+<div class="config-grid"><label>Tempo de rotina (minutos)<input id="warmMinutes" type="number" min="1" max="2880" step="1" value="15"></label></div>
+<div class="actions"><button type="button" id="warmSave">Guardar tempo</button><button type="button" id="warmDefault">Restaurar padrão</button><button type="button" id="warmRestart">Contar a partir de agora</button></div>
+<p id="warmNote" class="smallnote" role="status"></p>
+<label class="checkitem"><input type="checkbox" id="warmPrior"> Sensor já aquecido antes de ligar o ESP32 (somente nesta conexão)</label>
+<p id="warmElapsed"></p><strong id="warmAdvice"></strong>
+<p class="smallnote">Primeiro uso do MQ-135 — reserve pelo menos 48 horas para o condicionamento inicial, conforme a ficha do fabricante. O tempo de rotina é uma sugestão para uso posterior. Para outros modelos, confira o procedimento do fabricante.</p>
+</section>
 <h3>Estabilização do sinal · últimos 60 s</h3>
 <p id="mqStats"></p>
 <p class="smallnote">O maior desvio absoluto da média deve ficar em até 5% com pelo menos 5 leituras ao longo de 40 s. A estabilidade elétrica não confirma o aquecimento do sensor nem a qualidade do ambiente. Proteja o ADC do ESP32 com divisor adequado se o módulo usa 5 V.</p>
@@ -618,7 +629,7 @@ function airSection(slot){
       <div class="actions"><button type="button" class="air-auto">Calibrar automaticamente · 60 s</button></div>
       <label>Referência em ar limpo · tensão no ADC (V)<input class="air-ref" inputmode="decimal" placeholder="Média automática ou valor medido"></label>
       <div class="actions"><button type="button" class="air-save">Guardar referência</button><button type="button" class="air-clear">Limpar referência</button></div>
-      <p class="air-stats smallnote">Acompanhe a estabilização no Monitor USB ou durante a calibração.</p>
+      <p class="smallnote">Confira o aquecimento estimado no Monitor USB. Se o tempo ainda não passou, a conexão ficará aberta para acompanhamento. A coleta de 60 s verifica a estabilidade antes de guardar a referência.</p><p class="air-warm"></p><p class="air-stats smallnote">Acompanhe a estabilização no Monitor USB ou durante a calibração.</p>
       <strong>Faixas de desvio absoluto da referência</strong>
       <p class="air-bands"></p>
       <details><summary>Ajustar faixas (opcional)</summary>
@@ -734,6 +745,12 @@ $("airStart").onclick=()=>{
   if(airRequest&&matchingChannel(activeMqSample()||{})?.key!==airRequest.key)return;
   const s=activeMqSample();
   if(!monitorRunning||!s)return;
+  const heat=warmth(s);
+  if(!heat.ready){
+    const msg="Calibração não iniciada. Confira o aquecimento no Monitor USB e tente novamente.";
+    if(airRequest){airRequest.own=false;endRequest(msg);}
+    $("airStatus").textContent=msg;return;
+  }
   const run=airRun={key:airKey(s),start:performance.now(),values:[]};
   $("airStart").textContent="Cancelar calibração";
   $("airStatus").textContent="Aguardando novas leituras…";
@@ -745,7 +762,7 @@ $("airStart").onclick=()=>{
     $("airStatus").textContent=Math.ceil((60000-elapsed)/1000)+" s restantes · "+v.length+" leituras";
     if(airRequest)airMessage(airRequest.slot,$("airStatus").textContent);
     if(elapsed<60000)return;
-    if(v.length<5||run.last-run.first<40000)return stopAir("Amostras insuficientes. Grave o modo local RV08, reinicie e repita no Monitor USB com leituras a cada 5 s.");
+    if(!warmth(sample).ready||v.length<5||run.last-run.first<40000)return stopAir("Amostras insuficientes. Grave o modo local RV08, reinicie e repita no Monitor USB com leituras a cada 5 s.");
     const mean=v.reduce((a,b)=>a+b,0)/v.length;
     if(!(mean>0)||mean>(sample.ads?6.144:3.3)||v.some(x=>x<=0||x>(sample.ads?6.144:3.3)||Math.abs(x-mean)>mean*(0.05+1e-11)))
       return stopAir("Sinal inválido ou instável. Confira a entrada e aguarde a estabilização.");
@@ -774,22 +791,103 @@ function collectStats(samples){
   }
   for(const key of mqHistory.keys())if(!live.has(key))mqHistory.delete(key);
 }
-function statsText(key,ads){
+const warmPrior=new Set(),warmStart=new Map(),warmTimes=new Map();
+let warmDevice="",warmEpoch="",warmUptime=null,warmAt=0,warmSelected="";
+function warmKey(s){return JSON.stringify(["mqWarm1",mqDevice,s.id,s.model,s.ads]);}
+function clearWarm(){
+  warmPrior.clear();warmStart.clear();warmSelected="";warmDevice="";warmEpoch="";warmUptime=null;
+  mqHistory.clear();
+}
+function clockPacket(packet,device){
+  const seconds=Number.isSafeInteger(packet.uptime_s)&&packet.uptime_s>=0?packet.uptime_s:null;
+  const epoch=String(packet.epoch||"");
+  if(warmDevice&&(device!==warmDevice||(epoch&&warmEpoch&&epoch!==warmEpoch)||
+    (seconds!==null&&warmUptime!==null&&seconds<warmUptime))){
+    clearWarm();
+    if(airRun||airRequest)stopAir("Reinício ou troca de equipamento. Confira o aquecimento.");
+  }
+  warmDevice=device;warmEpoch=epoch;warmUptime=seconds;warmAt=performance.now();
+}
+function cyclic(s){return /^MQ-?[79]$/i.test(s.model);}
+function warmLimit(s){
+  const key=warmKey(s);
+  if(!warmTimes.has(key)){
+    let n=0;
+    try{n=Number(localStorage.getItem(key));}catch{}
+    warmTimes.set(key,Number.isInteger(n)&&n>=1&&n<=2880?n:15);
+  }
+  return warmTimes.get(key);
+}
+function warmth(s){
+  const key=warmKey(s),now=performance.now(),prior=warmPrior.has(key),minutes=warmLimit(s);
+  const local=warmStart.has(key);
+  const seconds=local?Math.floor((now-warmStart.get(key))/1000):warmUptime===null?null:warmUptime+Math.floor((now-warmAt)/1000);
+  const last=mqHistory.get(airKey(s))?.at(-1);
+  const live=monitorRunning&&last&&now-last.t<=15000;
+  const ready=!!live&&(prior||(seconds!==null&&seconds>=minutes*60));
+  const time=!live?"Aguardando leituras recentes":prior?"Aquecimento prévio informado":seconds===null?"Tempo da placa indisponível. Inicie a contagem manual.":(local?"Contagem manual":"Aquecimento estimado")+" · "+Math.floor(seconds/60)+" min "+String(seconds%60).padStart(2,"0")+" s / "+minutes+" min"+(ready?" · Tempo atingido":"");
+  return {ready,time,live};
+}
+function warmReport(s){
+  const {ready,time,live}=warmth(s);
+  const stable=signalStats(airKey(s),s.ads).stable;
+  const advice=!live?"Aguardar novas leituras.":cyclic(s)?"Verifique o ciclo de aquecimento e a fase de leitura do fabricante. O temporizador não controla nem valida esse ciclo.":!ready?(stable?"Sinal estável. ":"")+"Aguarde o aquecimento antes de calibrar.":!stable?"Aguarde a estabilidade elétrica para calibrar.":"Tempo e estabilidade atingidos. Calibre em ambiente de referência após o condicionamento inicial.";
+  return {time,advice};
+}
+function showWarm(s){
+  $("mqWarm").hidden=!s;
+  if(!s)return;
+  const key=warmKey(s);
+  if(key!==warmSelected){
+    warmSelected=key;
+    $("warmMinutes").value=warmLimit(s);$("warmNote").textContent="";
+    $("warmModel").textContent=s.model+" · "+s.id+(cyclic(s)?" · Aquecimento cíclico. Tempo apenas informativo.":" · Sugestão inicial de 15 minutos. Adapte ao seu protocolo.");
+  }
+  $("warmPrior").checked=warmPrior.has(key);
+  for(const id of ["warmSave","warmMinutes","warmDefault","warmPrior","warmRestart"])$(id).disabled=!monitorRunning||!!airRun;
+  const {time,advice}=warmReport(s);
+  $("warmElapsed").textContent=time;$("warmAdvice").textContent=advice;
+}
+function saveWarm(reset){
+  const s=activeMqSample();if(!s)return;
+  const n=reset?15:$("warmMinutes").valueAsNumber;
+  if(!Number.isInteger(n)||n<1||n>2880){$("warmNote").textContent="Informe um número inteiro de 1 a 2880 minutos.";return;}
+  try{localStorage.setItem(warmKey(s),String(n));}catch{$("warmNote").textContent="Não foi possível guardar o tempo.";return;}
+  warmTimes.set(warmKey(s),n);$("warmMinutes").value=n;
+  $("warmNote").textContent="Tempo guardado neste navegador para este equipamento e canal.";showStats();
+}
+$("warmSave").onclick=()=>saveWarm(false);
+$("warmDefault").onclick=()=>saveWarm(true);
+$("warmPrior").onchange=e=>{
+  const key=warmKey(activeMqSample());
+  if(e.target.checked)warmPrior.add(key);else warmPrior.delete(key);
+  showStats();
+};
+$("warmRestart").onclick=()=>{
+  const s=activeMqSample(),key=warmKey(s);
+  warmPrior.delete(key);warmStart.set(key,performance.now());mqHistory.delete(airKey(s));showStats();
+};
+function statsText(key,ads){return signalStats(key,ads).text;}
+function signalStats(key,ads){
   const now=performance.now(),list=(mqHistory.get(key)||[]).filter(x=>now-x.t<=60000);
-  if(!monitorRunning)return "Abra o Monitor USB para acompanhar a estabilização.";
-  if(!list.length||now-list.at(-1).t>15000)return "Aguardando leituras recentes…";
+  if(!monitorRunning)return {text:"Abra o Monitor USB para acompanhar a estabilização."};
+  if(!list.length||now-list.at(-1).t>15000)return {text:"Aguardando leituras recentes…"};
   const v=list.map(x=>x.v),mean=v.reduce((a,b)=>a+b,0)/v.length;
   const low=Math.min(...v),high=Math.max(...v);
   const deviation=mean>0?100*Math.max(high-mean,mean-low)/mean:Infinity;
   const span=list.at(-1).t-list[0].t;
   const state=low<=0||high>(ads?6.144:3.3)?"Sinal inválido":v.length<5||span<40000?"Coletando":deviation<=5+1e-9?"Sinal estável":"Sinal instável";
-  return state+" · "+v.length+" leituras em "+Math.floor(span/1000)+" s · Atual "+voltage(v.at(-1))+" · Mínima "+voltage(low)+" · Máxima "+voltage(high)+" · Média "+voltage(mean)+" · Desvio máximo "+(isFinite(deviation)?deviation.toFixed(2).replace(".",",")+"%":"—");
+  return {stable:state==="Sinal estável",text:state+" · "+v.length+" leituras em "+Math.floor(span/1000)+" s · Atual "+voltage(v.at(-1))+" · Mínima "+voltage(low)+" · Máxima "+voltage(high)+" · Média "+voltage(mean)+" · Desvio máximo "+(isFinite(deviation)?deviation.toFixed(2).replace(".",",")+"%":"—")};
 }
 function showStats(){
   const sample=activeMqSample();
+  showWarm(sample);
   $("mqStats").textContent=sample?statsText(airKey(sample),sample.ads):"Aguardando leituras…";
   for(const panel of document.querySelectorAll("#mqConverterUnits [data-mode=air]")){
     const c=airChannel(Number(panel.dataset.slot));
+    const row=c&&mqSamples.get(c.id);
+    const report=row&&matchingChannel(row)?.key===c.key?warmReport(row):null;
+    panel.querySelector(".air-warm").textContent=report?report.time+" · "+report.advice:"";
     panel.querySelector(".air-stats").textContent=c?statsText(c.key,c.ads):"";
   }
 }
@@ -846,11 +944,13 @@ function updateMqMonitor(packet,sensors){
   const nextKey=JSON.stringify([...samples.values()].map(({id,model})=>[id,model]));
   const oldKey=JSON.stringify([...mqSamples.values()].map(({id,model})=>[id,model]));
   const changed=device!==mqDevice||nextKey!==oldKey;
+  if(monitorRunning&&device)clockPacket(packet,device);
   mqDevice=device;
   mqSamples=samples;
   if(monitorRunning)collectStats(samples);
   const air=activeMqSample();
   if(airRun&&air&&airRun.key===airKey(air)&&monitorRunning){
+    if(airRun.last&&performance.now()-airRun.last>15000)return stopAir("Leituras interrompidas. Repita a calibração.");
     airRun.last=performance.now();
     airRun.first??=airRun.last;
     airRun.values.push(air.value);
@@ -2556,7 +2656,7 @@ $("monitorOpen").onclick=async()=>{
     }catch(_){}
 
     clearSerialReadings();
-    mqHistory.clear();monitorRunning=true;
+    clearWarm();monitorRunning=true;
     if(airRequest)airRequest.timeout=setTimeout(()=>endRequest("Sem leituras. Grave o modo local e reinicie a placa."),25000);
     setMonitorPause(false);
     $("monitorPause").disabled=false;

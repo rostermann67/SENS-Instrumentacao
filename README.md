@@ -1,4 +1,4 @@
-# SENS Instrumentação · RV08.6
+# SENS Instrumentação · RV08.7
 
 [Abra a interface](https://rostermann67.github.io/SENS-Instrumentacao/) em Chrome ou Edge com Web Serial. A RV08 foi desenvolvida sobre o [Gravador RV07.2](https://github.com/rostermann67/SENS-Gravador-Web/tree/03ca8af50fd08a887fdd376a07984cc3975fe424). A gravação pelo navegador precisa de acesso aos arquivos do site. O ESP32 configurado em modo local pode trabalhar sem internet e sem computador.
 
@@ -32,6 +32,14 @@ Em **Apresentação**, escolha valor e unidade ou indicador por limites. O inter
 2. Para calibrar por USB pela primeira vez, escolha **Somente local**, guarde a configuração e use o firmware RV08.6. Quem já usa RV08.6 pode pular a Etapa 2.
 3. Grave os sensores na Etapa 3 e reinicie a placa. Use o atalho **Após reiniciar · Calibrar MQ-135** para voltar ao conversor. Com o sensor estabilizado no ambiente de referência, clique em **Calibrar por USB · 60 s**. O Monitor USB permite acompanhar o indicador mesmo sem display.
 4. Se usar display, na Etapa 4 pesquise **135** e clique em **MQ-135 · GAS_001 · Qualidade do ar** para abrir a linha. Ajuste o nome e o movimento e clique em **Salvar display por USB**. A opção **Tensão** exibe a leitura em volts. Ao mudar a referência, salve o display novamente. O indicador não altera a medição enviada à plataforma.
+
+### Aquecimento estimado da família MQ
+
+A interface RV08.7 usa o firmware RV08.6. No Monitor USB, selecione o canal e abra **Família MQ · Condições de operação**. O relógio considera que o sensor foi ligado com o ESP32. Se ligou depois, clique em **Contar a partir de agora**. Se já estava aquecido, marque a confirmação válida apenas nesta conexão. A confirmação é removida ao reconectar ou detectar reinício.
+
+O tempo de rotina sugerido de 15 minutos pode ser ajustado de 1 a 2880 minutos e guardado neste navegador por equipamento, modelo, canal e interface. **Restaurar padrão** volta a 15 minutos. O temporizador não mede a temperatura do elemento. No primeiro uso do MQ-135, observe o condicionamento inicial de pelo menos 48 horas e confira a ficha do fabricante. No MQ-7 e MQ-9, confira o ciclo do aquecedor e a fase de leitura. O software não controla esses ciclos.
+
+Se a tentativa de calibrar o MQ-135 ocorrer antes do tempo, o monitor fica aberto. Aguarde ou confirme o aquecimento prévio e clique novamente em calibrar. A coleta de 60 segundos verifica a estabilidade antes de gravar a referência. O valor manual continua disponível em Conversores.
 
 ### Estabilização e faixas opcionais
 
