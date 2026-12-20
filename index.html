@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.2 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
+<title>SENS Instrumentação — CATÁLOGO2.18 · RV08.3 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -86,7 +86,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.2 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
+<header><h1>SENS Instrumentação</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">CATÁLOGO2.18 · RV08.3 · OLED SSD1306 e LCD 2004A/1602 I²C BUFFER-R03 · Supervisório</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -151,7 +151,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </details>
 </details>
 
-<p class="smallnote">Usa LCD ou OLED? Configure as linhas na <a href="#etapa-lcd">Etapa 4</a>, depois de gravar os sensores.</p>
+
 <details id="rtcWiring" class="config-group" open><summary>Relógio e operação sem internet</summary>
 <label class="checkitem rtc-option"><input type="checkbox" id="rtcEnabled"> <b>Usar RTC com bateria — DS3231 (opcional)</b></label>
 <p class="smallnote">Preserva a hora UTC ao desligar e ligar sem rede. O NTP tem prioridade e ajusta o RTC automaticamente. Sem módulo, deixe desmarcado.</p>
@@ -221,10 +221,10 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 
 <section class="card">
 <div class="step">ETAPA 2 — INSTALAÇÃO</div><h2>Instale o SENS</h2>
-<p class="note">O Wi‑Fi automático do ESP Web Tools está desativado nesta versão. Terminada a instalação, use a Etapa 3: ela grava automaticamente o Nome + Serial já salvos e, na mesma conexão USB, segue para a rede.</p>
+<p class="note">Se a placa já usa RV08.3, siga para a Etapa 3. Para atualizar, mantenha o mesmo perfil e a polaridade dos relés. Deixe a opção de apagar desmarcada. A instalação do zero apaga a memória.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv08-2"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv08-2"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json?v=rv08-3"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json?v=rv08-3"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
 <details class="config-group">
 <summary>Supervisório M79 · ESP32 clássico</summary>
 <p class="smallnote">O firmware de instalação já inclui o Supervisório. Para usá-lo, selecione envio por URL. Para vincular automaticamente uma placa, abra o Gravador pelo menu SENS → Supervisório → Abrir Gravador vinculado, na planilha.</p>
@@ -233,17 +233,17 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <summary>Firmware para 4 relés · R5 e R4 · ativo alto ou baixo</summary>
 <p class="smallnote"><b>R5 · Supervisório independente</b> — publique o receptor R01.6 ou posterior antes de gravar. As quatro saídas enviam o estado no mesmo lote.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv08-2"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv08-2"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-alto.json?v=rv08-3"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-r5-ativo-baixo.json?v=rv08-3"><button slot="activate">GRAVAR R5 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 <p class="smallnote"><b>R4 · Informes individuais</b></p>
 <p class="smallnote">Saídas 1–4: GPIO26, GPIO25, GPIO27 e GPIO14. Selecione a polaridade da placa de relés. Na atualização de um ESP32 já configurado, deixe “Erase device” desmarcado. Faça o primeiro teste com a carga final desconectada.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv08-2"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv08-2"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-alto.json?v=rv08-3"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO ALTO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-rele-ativo-baixo.json?v=rv08-3"><button slot="activate">GRAVAR R4 · 4 RELÉS · ATIVO BAIXO</button></esp-web-install-button>
 </div>
 </details>
-<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv08-2"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-supervisorio-m79-recuperar.json?v=rv08-3"><button slot="activate">RECUPERAR BOOT</button></esp-web-install-button>
 <p class="smallnote">Para recuperar de “invalid header”, use Recuperar boot e deixe “Erase device” desmarcado.</p>
 </details>
 <div style="margin-top:8px;font-size:.88rem;line-height:1.35">
@@ -257,31 +257,32 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <section class="card">
 <div class="step">ETAPA 3 — GRAVAR CONFIGURAÇÃO SENS</div><h2>Envie a configuração salva ao ESP32</h2>
 <p class="note">Depois de instalar, selecione a porta do ESP32 para gravar a configuração completa. O equipamento confere os dados relidos da memória antes de confirmar a conclusão.</p>
-<button id="apply">GRAVAR CONFIGURAÇÃO E CONTINUAR</button>
-<div id="cfgstatus" class="status">Aguardando instalação e conexão com o ESP32.</div>
+<button id="apply">GRAVAR CONFIGURAÇÃO NO ESP32</button>
+<div id="cfgstatus" class="status">Conecte o ESP32 por USB e selecione a porta ao gravar.</div>
 </section>
 
 <section class="card" id="etapa-lcd">
 <div class="step">ETAPA 4 — CONFIGURAR DISPLAY (OPCIONAL)</div>
 <h2>Display local · LCD ou OLED</h2>
-<p class="note">Conclua a Etapa 3 e reinicie a placa. Escolha as medições e grave o display separadamente. A Etapa 5 se aplica apenas ao envio por URL.</p>
+<p class="note">Após gravar os sensores e reiniciar o ESP32, escolha o display e as linhas. Confira a prévia e salve por USB. <span id="displayNext"></span></p>
 <details class="config-group" id="lcdPanel" open><summary>Recurso • LCD 20 × 4, 16 × 2 ou OLED 128 × 64 • I²C</summary>
 <p id="lcdWiringText">PCF8574T • SDA/SCL <span data-pin-list="isda,iscl"></span>. Use conversor de nível bidirecional para barramento de 5 V. Confira os pinos salvos e o endereço antes de ativar.</p>
-<p class="smallnote">Feche o monitor serial, ajuste as linhas e clique em <strong>Salvar display por USB</strong>. A gravação do display é separada da configuração dos sensores. A abertura da porta pode reiniciar o ESP32.</p><div class="config-grid"><label>Modelo do display <select id="lcdModel"><option value="20">2004A · 20 × 4</option><option value="16">1602 · 16 × 2</option><option value="oled">OLED SSD1306 · 0,96″ · 128 × 64</option></select></label><label>Endereço <select id="lcdAddr"></select></label>
+<div class="config-grid"><label>Modelo do display <select id="lcdModel"><option value="20">2004A · 20 × 4</option><option value="16">1602 · 16 × 2</option><option value="oled">OLED SSD1306 · 0,96″ · 128 × 64</option></select></label><label>Endereço <select id="lcdAddr"></select></label>
 <label>Segundos por página <input id="lcdSec" type="number" min="2" max="60" value="5"></label></div>
-<p>Deixe os campos vazios para manter o padrão. A unidade altera apenas o texto, sem converter o valor. O display mostra o texto sem acentos. Se a leitura crescer, o nome será abreviado para caber. Cada página mostra duas ou quatro linhas conforme o modelo. Para 16 × 2, grave o firmware RV08 antes de salvar. A prévia usa valores de exemplo. Em AUTO, escolha as posições DS18B20 que têm sondas conectadas.</p><p id="lcdEmpty" class="smallnote"></p>
-<p class="smallnote"><strong>Movimento por linha · RV08.2</strong> — Até 60 caracteres para valores e 40 para indicadores. O nome se move e a leitura ou o estado permanece à direita. A página espera a leitura do nome mais longo. Para mover o nome dos indicadores, atualize o firmware do mesmo perfil na Etapa 2, preserve os dados e salve o display por USB.</p>
+<details><summary>Como funcionam as linhas e o movimento?</summary><p>São duas ou quatro linhas por página. Deixe os campos vazios para manter o padrão. A unidade muda somente o texto. O nome se move se ultrapassar o espaço disponível, com a leitura ou o estado à direita. Use até 60 caracteres para valores e 40 para indicadores. A página aguarda a rolagem mais longa.</p></details>
+<p id="airGuide" class="smallnote" hidden>Para o MQ-135, escolha <strong>Qualidade do ar · MQ-135</strong> em Apresentação. Calibre na própria linha ou use a referência já salva.</p>
+<p id="lcdEmpty" class="smallnote"></p>
 <p id="displayInfo" hidden>SSD1306 I²C · quatro linhas por página. Use o SDA e o SCL configurados na placa, terra comum e um módulo compatível com 3,3 V. Confira o endereço e os níveis elétricos antes de ligar. Use um display por vez.</p>
 <div id="lcdRows"></div>
 <div class="actions"><button type="button" id="lcdAdd">Adicionar linha</button>
 <button type="button" id="lcdSave">Salvar display por USB</button>
 <button type="button" id="lcdOff">Desativar por USB</button></div>
-<p class="smallnote" id="lcdMsg" role="status">Atualize o firmware para usar os novos rótulos e canais de água e solo. O painel não lê a configuração do display salva na placa.</p>
+<p class="smallnote" id="lcdMsg" role="status">A prévia usa exemplos. A placa só recebe as linhas ao salvar o display por USB.</p>
 </details>
 </section>
 
 <section class="card" id="wifiCard">
-<div class="step">ETAPA 5 — REDE • ÚLTIMA ETAPA</div><h2>Configure o Wi‑Fi</h2>
+<div class="step">ETAPA 5 — REDE PARA ENVIO POR URL</div><h2>Configure o Wi‑Fi</h2>
 <p class="note">A configuração SENS termina completamente na Etapa 3. Para configurar a rede, clique em PREPARAR WI‑FI, selecione novamente a porta do ESP32 e então escolha uma rede detectada ou digite o SSID manualmente.</p>
 <label>Rede Wi‑Fi</label><select id="ssid"><option value="">Aguardando preparação da rede...</option></select>
 <label>SSID manual (se necessário)</label><input id="manual" placeholder="Digite apenas se a rede não aparecer acima">
@@ -302,7 +303,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </section>
 
 <section class="card" id="monitorCard">
-<div class="step">ETAPA 6 — MONITOR SENS</div><h2>Console serial do equipamento</h2>
+<div class="step">FERRAMENTA OPCIONAL — MONITOR SENS</div><h2>Console serial do equipamento</h2>
 <p class="note">Conecte um ESP32 para acompanhar as leituras a 115200 bps. Apenas uma sessão pode usar a porta USB por vez.</p>
 <div class="actions">
 <button id="monitorOpen">ABRIR MONITOR</button>
@@ -536,20 +537,10 @@ function storedAir(slot){
   }catch{return "";}
 }
 function refreshAirInputs(){
-  document.querySelectorAll("[data-mode=air]").forEach(panel=>{
-    const slot=Number(panel.dataset.slot),c=airChannel(slot);
-    const input=panel.querySelector("input");
-    input.value=storedAir(slot).replace(".",",");
-    panel.querySelector(".air-use").disabled=!input.value||c.id.length>20;
-    panel.querySelector(".air-result").textContent=!c?"Informe o serial e ative o canal antes de calibrar.":
-      c.id.length>20?"Use um ID de até 20 caracteres para o display.":
-      input.value?"Referência salva neste navegador. Use a Etapa 4 para gravar o display.":"Sem referência para esta entrada.";
-  });
   document.dispatchEvent(new Event("airReference"));
 }
 function airMessage(slot,msg){
-  const el=document.querySelector('[data-mode=air][data-slot="'+slot+'"] .air-result');
-  if(el)el.textContent=msg;
+  for(const el of document.querySelectorAll('[data-mode=air][data-slot="'+slot+'"] .air-result'))el.textContent=msg;
 }
 function endRequest(msg){
   const r=airRequest;
@@ -572,17 +563,17 @@ function beginRequestedAir(){
   $("airStart").click();
 }
 function airSection(slot){
-  const panel=document.createElement("details");
-  panel.dataset.slot=slot;panel.dataset.mode="air";panel.className="config-group";
-  panel.innerHTML='<summary></summary><p class="smallnote">Use o sensor estabilizado em ambiente ventilado. Para calibrar por USB, grave o modo local na Etapa 3 e reinicie o ESP32. Não é preciso preencher as duas curvas acima.</p><label>Referência em ar limpo · tensão no ADC (V)<input inputmode="decimal" placeholder="Medir por USB ou informar em volts"></label><div class="actions"><button type="button" class="air-auto">Calibrar automaticamente · 60 s</button><button type="button" class="air-save">Guardar referência</button><button type="button" class="air-use">Usar no display → Etapa 4</button><button type="button" class="air-clear">Limpar referência</button></div><p class="air-result smallnote" role="status"></p><p class="smallnote">O indicador compara a tensão com a referência. Não mede IQAr nem determina se o ar é seguro. Recalibre após trocar o sensor, a entrada ou o divisor.</p>';
-  panel.querySelector("summary").textContent=yfRaw(slot,"id")+" · Qualidade do ar (MQ-135)";
-  const input=panel.querySelector("input");
-  input.oninput=()=>{panel.querySelector(".air-use").disabled=true;airMessage(slot,"Clique em Guardar referência para usar o valor digitado.");};
+  const panel=document.createElement("div");
+  panel.dataset.slot=slot;panel.dataset.mode="air";panel.style.gridColumn="1/-1";
+  panel.innerHTML='<div class="actions"><button type="button" class="air-auto">Calibrar por USB · 60 s</button><button type="button" class="air-clear">Limpar referência</button></div><p class="air-result smallnote" role="status"></p>';
+  panel.querySelector(".air-result").textContent=storedAir(slot)?"Referência recuperada deste navegador. Recalibre se mudou o sensor ou divisor.":"Com o sensor estabilizado em ambiente ventilado, calibre em modo local ou digite a referência em volts.";
+  if(airRequest?.slot===slot)panel.querySelector(".air-auto").textContent="Cancelar calibração";
   panel.querySelector(".air-auto").onclick=e=>{
     if(airRequest?.slot===slot)return stopAir("Calibração cancelada.");
     if(airRequest||airRun)return airMessage(slot,"Já existe uma calibração em andamento.");
     const c=airChannel(slot);
     if(!c)return airMessage(slot,"Informe o serial, o ID e a entrada do sensor ativo.");
+    if($("destination").value!=="local")return airMessage(slot,"A coleta de 60 s requer modo local gravado no ESP32. Com envio por URL, use uma referência medida anteriormente.");
     if((monitorPort||$("monitorOpen").disabled)&&!monitorRunning)return airMessage(slot,"Aguarde a liberação da porta USB.");
     const r=airRequest={...c,own:!monitorRunning};
     if(monitorRunning)r.timeout=setTimeout(()=>endRequest("Sem leituras. Confira o modo local e reinicie o ESP32."),25000);
@@ -591,23 +582,14 @@ function airSection(slot){
     if(r.own)$("monitorOpen").click();
     else beginRequestedAir();
   };
-  function save(clear){
+  panel.querySelector(".air-clear").onclick=()=>{
+    if(airRun||airRequest)return;
     const c=airChannel(slot);
-    if(!c)return airMessage(slot,"Informe o serial e ative o canal.");
-    if(airRequest||airRun)return airMessage(slot,"Aguarde a calibração ou cancele a coleta.");
-    const value=input.value.trim().replace(",",".");
-    if(!clear&&(!/^\d+(?:\.\d{1,6})?$/.test(value)||Number(value)<=0||Number(value)>(c.ads?6.144:3.3)))
-      return airMessage(slot,"Informe uma tensão positiva na escala do ADC, com até seis casas decimais.");
-    try{
-      if(clear)localStorage.removeItem(c.key);
-      else localStorage.setItem(c.key,String(Number(value)));
-    }catch{return airMessage(slot,"Falha ao guardar neste navegador.");}
-    refreshAirInputs();renderMqValues();
-    if(clear)airMessage(slot,"Referência removida do navegador. A configuração da placa permanece inalterada.");
-  }
-  panel.querySelector(".air-save").onclick=()=>save(false);
-  panel.querySelector(".air-clear").onclick=()=>save(true);
-  panel.querySelector(".air-use").onclick=()=>document.dispatchEvent(new CustomEvent("showAir",{detail:slot}));
+    try{if(c)localStorage.removeItem(c.key);}catch{return airMessage(slot,"Falha ao limpar a referência.");}
+    document.dispatchEvent(new CustomEvent("airClearSlot",{detail:slot}));
+    renderMqValues();
+    airMessage(slot,"Referência limpa no navegador. A placa mantém a última configuração gravada.");
+  };
   return panel;
 }
 $("serial").addEventListener("input",refreshAirInputs);
@@ -658,7 +640,7 @@ $("airStart").onclick=()=>{
     try{localStorage.setItem(run.key,String(mean));}
     catch{return stopAir("Não foi possível salvar neste navegador.");}
     refreshAirInputs();
-    stopAir("Média salva com "+v.length+" leituras. Clique em Usar no display para ir à Etapa 4.");
+    stopAir("Média salva com "+v.length+" leituras. Confira a prévia e clique em Salvar display por USB.");
     renderAir(sample);
   },500);
 };
@@ -1075,6 +1057,7 @@ function destinationUI(local){
   $("destination").disabled=!!enrollment;
   $("modeNote").hidden=!local;
   $("wifiCard").hidden=local;
+  $("displayNext").textContent=local?"No modo local, a configuração termina aqui.":"Para envio por URL, confira a rede na Etapa 5.";
   for(const id of ["platformUrl","syncPlatform","sendSec"])$(id).closest("label").hidden=local;
 }
 $("destination").onchange=()=>destinationUI($("destination").value==="local");
@@ -1345,9 +1328,10 @@ function renderMQInputs(slots){
       curves.push(curve);
     }
     if(yfRaw(slot,"model")==="MQ-135"){
-      const panel=airSection(slot);
-      panel.open=open.has(slot+":air");
-      curves.push(panel);
+      const hint=document.createElement("p");
+      hint.className="smallnote";
+      hint.textContent=yfRaw(slot,"id")+" · Para qualidade do ar, mantenha a entrada em volts. Não preencha as curvas. A calibração fica junto da configuração do display após a gravação dos sensores.";
+      curves.splice(curves.length-2,0,hint);
     }
     return row;
   });
@@ -1433,7 +1417,7 @@ function renderMQInstances(){
     };
     openMenu("ABRIR INTERFACES",["interfaceMenu","mqInterfaceMenu"],()=>$(`mqInterface${slot}`));
     openMenu("ABRIR CONVERSORES",["converterMenu","mqConverterMenu"],()=>{
-        const curve=$("mqConverterUnits").querySelector(`[data-slot="${slot}"][data-mode=air]`)||$("mqConverterUnits").querySelector(`[data-slot="${slot}"]`);
+        const curve=yfRaw(slot,"model")==="MQ-135"?null:$("mqConverterUnits").querySelector(`[data-slot="${slot}"]`);
         if(curve)curve.open=true;
         return curve?.querySelector("summary");
       });
@@ -1746,7 +1730,7 @@ function saveConfig(){
   c.advanced=advForm();c.generics=Array.from({length:8},(_,i)=>genForm(i));c.corrections=Array.from({length:2},(_,i)=>corForm(i));
   if($("destination").value!=="local"&&!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:[?#].*)?$/.test(c.platformUrl)){setStatus("saved","Informe uma URL válida da implantação Web App da SENS Plataforma (https://script.google.com/macros/s/.../exec).","err");return;}
   localStorage.setItem("sensInstrumentacaoRV072",JSON.stringify(c));
-  setStatus("saved",`Configuração guardada.\nDestino: ${c.platformUrl==="LOCAL"?"Display e USB":"SENS Plataforma"}\nNome: ${name}\nSerial: ${serial}\nPapel: ${c.role}\nIntervalo: ${c.sendSec}s\nRTC DS3231: ${$("rtcEnabled").checked?"habilitado":"desabilitado"}`,"ok");
+  setStatus("saved",`Configuração guardada no navegador. Confira a versão na Etapa 2.\nDestino: ${c.platformUrl==="LOCAL"?"Display e USB":"SENS Plataforma"}\nNome: ${name}\nSerial: ${serial}\nPapel: ${c.role}\nIntervalo: ${c.sendSec}s\nRTC DS3231: ${$("rtcEnabled").checked?"habilitado":"desabilitado"}`,"ok");
   return true;
 }
 
@@ -2326,7 +2310,7 @@ $("apply").onclick=async()=>{
 ✓ CONFIGURAÇÃO SENS GRAVADA.
 ${linked?"✓ Vínculo enviado ao ESP32. A plataforma confirma quando o equipamento se conectar.":enrollment?"Vínculo do Supervisório pendente. Confirme a URL da planilha e o firmware atual.":""}
 
-Etapa 3 concluída. REINICIE o ESP32 para ativar as alterações. Se usar display, configure a Etapa 4. ${c.platformUrl==="LOCAL"?"Modo local · sem envio.":"Confira o Wi-Fi na Etapa 5."} A aquisição customizada permanece suspensa até reiniciar.`,"ok");
+Etapa 3 concluída. REINICIE o ESP32 para ativar as alterações. Depois, configure o display na Etapa 4, se desejar. ${c.platformUrl==="LOCAL"?"Modo local · sem envio.":"Confira o Wi-Fi na Etapa 5."} A aquisição customizada permanece suspensa até reiniciar.`,"ok");
     improv=null;
     port=null;
     $("wifiStart").disabled=c.platformUrl==="LOCAL";
@@ -2749,18 +2733,19 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   function previewLine(row,preview,status){
     if(row.kind!=="0"){
       const air=row.kind==="2";
-      row.invalid=air?(!airId(row)||airId(row).length>20||!numeric(row.ref)||Number(decimal(row.ref))<=0):
+      row.invalid=air?(!airId(row)||airId(row).length>20||!numeric(row.ref)||Number(decimal(row.ref))<=0||Number(decimal(row.ref))>(yfRaw(Number(row.id)-32,"if")==="11"?6.144:3.3)):
         (!numeric(row.low)||!numeric(row.high)||Number(decimal(row.low))>=Number(decimal(row.high)));
       const name=lcdText(row.indicatorName);
       const invalidName=name.length>40||/[^ -}°]|[|]/.test(name);
       row.invalid ||= invalidName;
       const moving=Number(row.speed)>0;
-      const defaultLabel=air?(moving?"Qualidade do ar":"MQ135"):choices.get(row.id).example.split(/ -?\d+(?:\.\d+)?(?: |$)/)[0];
-      const {end}=animateName(row,preview,name||defaultLabel,air?"ALTERADO":"NA FAIXA");
+      const defaultLabel=air?(moving?"Resposta MQ-135":"Resp. MQ"):choices.get(row.id).example.split(/ -?\d+(?:\.\d+)?(?: |$)/)[0];
+      const {end}=animateName(row,preview,name||defaultLabel,row.invalid?"--":air?"REGULAR":"NA FAIXA");
       status.classList.toggle("lcdError",row.invalid);
-      status.textContent=air?"A referência vem de Qualidade do ar na família MQ. Use um ID de até 20 caracteres. Desvio absoluto da tensão · abaixo de 10% ESTÁVEL, de 10% até menos de 30% ALTERADO, a partir de 30% VAR. ALTA. Faixas experimentais, sem indicação de segurança do ar.":"Informe mínimo e máximo na unidade do sensor. O display mostra ABAIXO, NA FAIXA ou ACIMA. Os limites pertencem à faixa.";
+      status.textContent=air?"Prévia simulada. Desvio da tensão em relação à referência medida. BOA abaixo de 10% de desvio, REGULAR de 10% até menos de 30%, RUIM a partir de 30%. Não mede IQAr nem garante ar seguro.":"Informe mínimo e máximo na unidade do sensor. O display mostra ABAIXO, NA FAIXA ou ACIMA.";
+      if(air&&row.invalid)status.textContent=airId(row).length>20?"Use ID de até 20 caracteres.":"Calibre ou informe uma tensão de referência válida.";
       if(invalidName)status.textContent="Use até 40 caracteres simples, sem | ou ~.";
-      else if(moving||name)status.textContent="Requer firmware RV08.2. "+(moving&&end<=0?"O nome cabe na linha. Para ver movimento, use um nome mais longo. ":"")+status.textContent;
+      else if(moving||name)status.textContent=(moving&&end<=0?"O nome cabe na linha. Para ver movimento, use um nome mais longo. ":"")+status.textContent;
       return;
     }
     const parts=choices.get(row.id).example.match(/^(.*?) (-?\d+(?:\.\d+)?)(?: (.*))?$/);
@@ -2787,6 +2772,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   function draw(){
     timers.forEach(t=>clearTimeout(t));timers.clear();
     rows.replaceChildren();
+    $("airGuide").hidden=![...choices.keys()].some(id=>airId({id}));
     $("lcdEmpty").hidden=selected.length>0;
     $("lcdEmpty").textContent=choices.size?"Clique em Adicionar linha para escolher uma medição.":"Selecione um sensor no catálogo acima para liberar as medições.";
     selected.forEach((row,i)=>{
@@ -2813,7 +2799,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       const kind=document.createElement("select");
       kind.className="lcd-kind";
       kind.add(new Option("Valor e unidade","0"));kind.add(new Option("Indicador por limites","1"));
-      if(airId(row))kind.add(new Option("MQ-135 · variação do ar","2"));
+      if(airId(row))kind.add(new Option("Qualidade do ar · MQ-135","2"));
       if(row.kind==="2"&&!airId(row))row.kind="0";
       kind.value=row.kind;
       kind.onchange=()=>{row.kind=kind.value;if(row.kind==="2"){
@@ -2824,7 +2810,13 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
         edited=true;draw();};
       const mode=document.createElement("label");mode.append("Apresentação",kind);fields.append(mode);
       if(row.kind==="1"){field("low","Mínimo",8);field("high","Máximo",8);}
-      else if(row.kind==="2"){field("ref","Referência ADC (V)",8);}
+      else if(row.kind==="2"){
+        field("ref","Referência ADC (V)",8);
+        const input=fields.querySelector(".lcd-ref");
+        input.placeholder="Automática ou manual";
+        input.inputMode="decimal";
+        fields.append(airSection(Number(row.id)-32));
+      }
       else{
       field("name","Nome no display",60);
       field("unit","Unidade",8);
@@ -2832,7 +2824,7 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
       }
       if(row.kind!=="0"){
         field("indicatorName","Nome no display",40);
-        if(row.kind==="2")fields.querySelector(".lcd-indicatorName").placeholder="Qualidade do ar";
+        if(row.kind==="2")fields.querySelector(".lcd-indicatorName").placeholder="Resposta MQ-135";
       }
       function optionField(key,title,options){
         const label=document.createElement("label"),select=document.createElement("select");
@@ -2869,35 +2861,29 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
   });
   $("lcdPanel").addEventListener("toggle",sync);
   document.addEventListener("lcdCatalogChanged",sync);
+  document.addEventListener("airClearSlot",e=>{
+    for(const row of selected)if(row.kind==="2"&&Number(row.id)-32===e.detail){
+      row.ref="";row.airStamp="";
+    }
+    refreshAirInputs();
+  });
   document.addEventListener("airReference",()=>{
     for(const row of selected)if(row.kind==="2"){
       const slot=Number(row.id)-32;
       const stamp=JSON.stringify([airChannel(slot)?.key,storedAir(slot)]);
-      if(row.airStamp!==stamp)row.ref=storedAir(slot);
+      if(row.airStamp!==stamp||airRequest?.slot===slot)row.ref=storedAir(slot);
       row.airStamp=stamp;
     }
     if(selected.some(row=>row.kind==="2"))draw();
-  });
-  document.addEventListener("showAir",e=>{
-    const slot=e.detail,id=String(32+slot),ref=storedAir(slot);
-    sync();
-    if(!choices.has(id)||!ref||busy)return airMessage(slot,"Confira a entrada e a referência do sensor.");
-    let row=selected.find(r=>r.id===id&&r.kind==="2")||selected.find(r=>r.id===id&&r.kind==="0"&&!r.name&&!r.unit&&!Number(r.speed)&&r.precision==="");
-    if(!row){
-      if(selected.length>=40)return airMessage(slot,"Remova uma linha na Etapa 4 para abrir espaço.");
-      row=fresh(id);selected.push(row);
-    }
-    row.kind="2";row.ref=ref;row.airStamp=JSON.stringify([airChannel(slot)?.key,ref]);edited=true;draw();
-    $("lcdPanel").open=true;
-    $("lcdMsg").textContent="Referência preenchida. Confira o modelo e clique em Salvar display por USB.";
-    $("etapa-lcd").scrollIntoView();
-    rows.children[selected.indexOf(row)].querySelector(".lcd-ref").focus();
   });
   draw();sync();
   const pair=n=>String(n).padStart(2,"0");
   async function save(off){
     let tx;
     const msg=$("lcdMsg");
+    if(airRequest||airRun||monitorRunning||monitorPort){
+      msg.textContent="Aguarde o fim da calibração e feche o Monitor USB antes de salvar.";return;
+    }
     try{
       const seconds=Number($("lcdSec").value);
       sync();
@@ -2927,12 +2913,18 @@ document.querySelectorAll("details:not(#lcdPanel)").forEach(d=>{ d.open=false; }
           const ack=await command(line);
           if(ack==="LCD|ROW"&&row.kind!=="0"&&(Number(row.speed)||row.indicatorName.trim())){
             const motion=await command("M"+pair(i)+row.speed+pair(row.pause)+"|"+encode(row.indicatorName));
-            if(motion!=="LCD|ROW")throw Error("Movimento recusado. Atualize o mesmo perfil para RV08.2 na Etapa 2 e salve o display novamente. A configuração anterior foi mantida.");
+            if(motion!=="LCD|ROW")throw Error("Movimento recusado. Atualize o mesmo perfil para RV08.3 na Etapa 2 e salve o display novamente. A configuração anterior foi mantida.");
           }
           if(ack!=="LCD|ROW"&&Number(row.speed))throw Error("Rolagem recusada. Confira o firmware RV08 e a linha "+(i+1)+".");
           if(ack!=="LCD|ROW")throw Error("Falha ao enviar a linha "+(i+1)+". Configuração anterior mantida.");
         }
         result=await command("C");
+      }
+      if(result==="LCD|SAVED"){
+        for(const row of selected)if(row.kind==="2"){
+          const c=airChannel(Number(row.id)-32);
+          if(c)try{localStorage.setItem(c.key,decimal(row.ref));}catch{msg.textContent="Display salvo. Não foi possível guardar a referência no navegador.";return;}
+        }
       }
       msg.textContent=({"LCD|OFF":"Display desativado.","LCD|SAVED":"Configuração salva. Confira a leitura no display.","LCD|INVALID":"Confira endereço, pinos I²C, conflitos com outros sensores e linhas.","LCD|NVS":"Falha ao salvar na memória."})[result]||result;
     }catch(e){msg.textContent=e.message;}

@@ -1,6 +1,6 @@
 {
   "name": "SENS Supervisório R5 · 4 relés",
-  "version": "CATÁLOGO2.18 · Lote de saídas R5 · ativo alto · Web RV08.2 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem · OLED SSD1306",
+  "version": "CATÁLOGO2.18 · Lote de saídas R5 · ativo alto · Web RV08.3 · BUFFER-R03 · LCD2004A e LCD1602 · Rolagem · OLED SSD1306",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -20,7 +20,7 @@
           "offset": 57344
         },
         {
-          "path": "firmware-rv08/r5-high.bin?v=rv08-2",
+          "path": "firmware-rv08/r5-high.bin?v=rv08-3",
           "offset": 65536
         }
       ],

@@ -1,4 +1,4 @@
-# SENS Instrumentação · RV08.2
+# SENS Instrumentação · RV08.3
 
 [Abra a interface](https://rostermann67.github.io/SENS-Instrumentacao/) em Chrome ou Edge com Web Serial. A RV08 foi desenvolvida sobre o [Gravador RV07.2](https://github.com/rostermann67/SENS-Gravador-Web/tree/03ca8af50fd08a887fdd376a07984cc3975fe424). A gravação pelo navegador precisa de acesso aos arquivos do site. O ESP32 configurado em modo local pode trabalhar sem internet e sem computador.
 
@@ -16,19 +16,16 @@ Com a alimentação desligada, confira cada rótulo no módulo I²C compatível 
 
 Em **Apresentação**, escolha valor e unidade ou indicador por limites. O intervalo inclui os extremos. Abaixo do mínimo aparece ABAIXO, acima do máximo aparece ACIMA e dentro aparece NA FAIXA. Essas classificações são locais. Os dados enviados no modo online mantêm os valores numéricos.
 
-## MQ-135
+## MQ-135 · qualidade do ar
 
-Na RV08.2, o movimento também funciona em **MQ-135 · variação do ar** e **Indicador por limites**. Atualize o firmware do mesmo perfil na Etapa 2 preservando os dados. A opção de apagar deve ficar desmarcada. Não use a instalação do zero em placas com dados a preservar.
+1. Na Etapa 1, escolha Somente local, cadastre o MQ-135 em volts, confira a entrada e guarde a configuração. Use um ID de até 20 caracteres. As duas curvas de gás são opcionais e podem ficar em branco.
+2. Na Etapa 2, instale RV08.3 para que o display mostre BOA, REGULAR e RUIM. Se já possui essa versão, pule a instalação. Para atualizar, mantenha o perfil e a polaridade, preserve os dados e deixe a opção de apagar desmarcada.
+3. Na Etapa 3, grave os sensores e reinicie a placa.
+4. Na Etapa 4, escolha o display e a linha do canal, por exemplo GAS_001. Em **Apresentação**, selecione **Qualidade do ar · MQ-135**. Aguarde o sensor estabilizar em ambiente de referência. Clique em **Calibrar por USB · 60 s** e selecione a porta. A média preenche a referência da linha. Também é possível informar uma tensão em volts já medida para a mesma montagem. Escolha o movimento do nome e clique em **Salvar display por USB**. No modo local a configuração termina aqui.
 
-Na Etapa 4, escolha **Movimento do nome** e a pausa inicial. No LCD 1602 experimente velocidade Normal e pausa de 2 segundos. O nome só se move quando ultrapassa o espaço livre. Com movimento ativado e nome em branco, o MQ-135 mostra “Qualidade do ar”. Para indicadores o nome aceita até 40 caracteres. A leitura ou o estado permanece visível. Clique em **Salvar display por USB**. A opção Desativada mantém a apresentação estática. A configuração anterior continua funcionando sem movimento.
+A coleta começa quando chega o primeiro pacote do sensor escolhido. Exige cinco novas amostras distribuídas por pelo menos 40 segundos. Leituras nulas ou desvios superiores a 5% da média invalidam a coleta. A referência anterior é mantida em caso de falha. Se o Monitor USB já estava aberto, feche-o antes de salvar o display. A referência do navegador é separada por serial, ID, interface e pino configurado. Recalibre após trocar o sensor ou o divisor. Limpar a referência no navegador não apaga a placa.
 
-1. Cadastre o MQ-135 com ID de até 20 caracteres, escolha a entrada, grave o modo local na Etapa 3 e reinicie. Aguarde a estabilização em ambiente ventilado.
-2. Em **Resposta e concentração · Família MQ**, abra **Qualidade do ar (MQ-135)** no canal desejado. As duas curvas anteriores podem ficar em branco.
-3. Clique em **Calibrar automaticamente · 60 s** e escolha a porta USB. A coleta começa com o primeiro pacote do canal. O navegador precisa de cinco novas amostras em pelo menos 40 segundos. Zero ou desvio acima de 5% da média invalida a coleta e preserva a referência anterior. O monitor aberto pela calibração fecha ao terminar. Se já estava aberto, feche-o antes de gravar o display.
-4. Se já mediu a referência, digite a tensão ADC em volts e clique em **Guardar referência**. A calibração automática já salva a média. A referência é local ao navegador, serial, canal e entrada configurada. Confira se o pino configurado corresponde à placa.
-5. Clique em **Usar no display → Etapa 4**. Confira modelo e endereço, depois clique em **Salvar display por USB**. O indicador também recupera a referência quando escolhido na lista de apresentação. Após trocar sensor, pino ou divisor, refaça a calibração e grave novamente o display.
-
-O Monitor apresenta a variação com sinal. O display compara a magnitude da variação com a referência. Abaixo de 10% mostra ESTAVEL, de 10% até menos de 30% mostra ALTERADO e a partir de 30% mostra VAR. ALTA. São faixas experimentais da tensão. Temperatura e umidade influenciam o resultado. Não use para decidir se o ar é seguro ou para medir IQAr ou ppm. Recalibre e regrave o display após trocar sensor, entrada ou divisor. Limpar a referência do navegador não apaga a da placa.
+A prévia é ilustrativa. A placa mede o desvio absoluto da tensão em relação à referência. A resposta é BOA abaixo de 10%, REGULAR de 10% até menos de 30% e RUIM a partir de 30%. Uma leitura inválida aparece como dois traços. Temperatura e umidade interferem. Esta escala experimental não mede o IQAr nem certifica que o ambiente é seguro. Para dados online, use uma referência medida anteriormente e configure a rede na Etapa 5.
 
 ## LCD 2004A e 1602
 
